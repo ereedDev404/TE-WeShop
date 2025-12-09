@@ -1,4 +1,9 @@
 package com.techelevator.dao;
 
+import com.techelevator.model.ShoppingList;
+
 public interface ShoppingListDao {
+    ShoppingList getShoppingListById(int id);
+
+    ShoppingList createShoppingList();
 }
