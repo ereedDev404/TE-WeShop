@@ -2,6 +2,7 @@ package com.techelevator.dao;
 
 import com.techelevator.exception.DaoException;
 import com.techelevator.model.Group;
+import com.techelevator.model.NewGroupDto;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -28,16 +29,20 @@ public class JdbcGroupDao implements GroupDao{
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
-        return null;
+        return group;
     }
 
     @Override
-    public Group createGroup() {
+    public Group createGroup(NewGroupDto newGroupDto) {
         //TODO: add functionality
         Group group = null;
-        String sql = "insert into group |PLACEHOLDER TEXT| values |PLACEHOLDER TEXT| returning group_id";
+        String sql = "insert into group_table (group_name, invite_code, created_by, created_at) values (?,?,?,?) returning group_id";
         try {
-            int GroupId = jdbcTemplate.queryForObject(sql, int.class);
+            int GroupId = jdbcTemplate.queryForObject(sql, int.class,
+                    newGroupDto.getGroupName(),
+                    newGroupDto.getInviteCode(),
+                    newGroupDto.getCreatedBy(),
+                    newGroupDto.getCreatedAt());
             group = getGroupById(GroupId);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
@@ -49,8 +54,11 @@ public class JdbcGroupDao implements GroupDao{
 
     private Group mapRowToGroup(SqlRowSet rs) {
         Group group = new Group();
-        JdbcGroupDao jdbcGroupDao = new JdbcGroupDao(jdbcTemplate);
         group.setGroupId(rs.getInt("group_id"));
+        group.setGroupName(rs.getString("group_name"));
+        group.setInviteCode(rs.getString("invite_code"));
+        group.setCreatedBy(rs.getInt("created_by"));
+        group.setCreatedAt(rs.getString("created_at"));
         return group;
     }
 }
