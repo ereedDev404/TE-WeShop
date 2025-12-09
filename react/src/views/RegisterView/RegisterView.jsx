@@ -36,6 +36,12 @@ export default function RegisterView() {
   function handleSubmit(event) {
     event.preventDefault();
 
+    const validation = validatePassword(password);
+
+    if (!validation.isValid) {
+      setNotification({ type: 'error', message: 'Password does not meet requirements.' });
+      return;
+    }
 
     // Validate the form data
     if (password !== confirmPassword) {
@@ -71,7 +77,7 @@ export default function RegisterView() {
 
       <form onSubmit={handleSubmit}>
         <div className="form-control">
-          <label htmlFor="username">Email Address:</label>
+          <label htmlFor="username">Username:</label>
           <input
             type="text"
             id="username"
@@ -92,17 +98,29 @@ export default function RegisterView() {
             value={password}
             size="50"
             required
-            onChange={(event) => setPassword(event.target.value)}
+            onChange={(event) => {
+              const pw = event.target.value;
+              setPassword(pw);
+
+              {/*check password as user types*/ }
+              const { rules } = validatePassword(pw);
+              setPasswordRules(rules);
+            }}
           />
         </div>
 
         {/*List of password requirements*/}
         {passwordRules && (
-          <ul style={{ color: 'red', marginTop: '-10px', marginBottom: '10px' }}>
-            {!passwordRules.length && <li>Must be at least 8 characters</li>}
-            {!passwordRules.uppercase && <li>Must include an uppercase leter</li>}
-            {!passwordRules.number && <li>Must include a number</li>}
-            {!passwordRules.specialCharacter && <li>Must include a special character (!@#$%^&*)</li>}
+          <ul style={{ marginTop: '-10px', marginBottom: '10px' }}>
+
+            <li className={passwordRules.length ? styles.ruleValid : styles.ruleInvalid}>
+              Must be at least 8 characters</li>
+            <li className={passwordRules.uppercase ? styles.ruleValid : styles.ruleInvalid}>
+              Must include an uppercase leter</li>
+            <li className={passwordRules.number ? styles.ruleValid : styles.ruleInvalid}>
+              Must include a number</li>
+            <li className={passwordRules.specialCharacter ? styles.ruleValid : styles.ruleInvalid}>
+              Must include a special character (!@#$%^&*)</li>
           </ul>
         )}
 
