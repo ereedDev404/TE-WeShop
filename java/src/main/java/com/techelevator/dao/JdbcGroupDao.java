@@ -1,16 +1,24 @@
 package com.techelevator.dao;
 
+<<<<<<< HEAD
+import com.techelevator.model.Group;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Component;
+
+@Component
+public class JdbcGroupDao implements GroupDao{
+
+=======
 import com.techelevator.exception.DaoException;
 import com.techelevator.model.Group;
-import com.techelevator.model.NewGroupDto;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.stereotype.Component;
 
-@Component
 public class JdbcGroupDao implements GroupDao{
+>>>>>>> 2918b49 (create group and view group)
     private final JdbcTemplate jdbcTemplate;
 
     public JdbcGroupDao(JdbcTemplate jdbcTemplate) {
@@ -20,6 +28,8 @@ public class JdbcGroupDao implements GroupDao{
     @Override
     public Group getGroupById(int id) {
         //TODO: add functionality
+<<<<<<< HEAD
+=======
         Group group = null;
         String sql = "select * from group where group_id = ?;";
         try {
@@ -30,20 +40,22 @@ public class JdbcGroupDao implements GroupDao{
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
-        return group;
+>>>>>>> 2918b49 (create group and view group)
+        return null;
     }
 
     @Override
-    public Group createGroup(NewGroupDto newGroupDto) {
+    public Group createGroup() {
         //TODO: add functionality
+<<<<<<< HEAD
+        return null;
+    }
+}
+=======
         Group group = null;
-        String sql = "insert into group_table (group_name, invite_code, created_by, created_at) values (?,?,?,?) returning group_id";
+        String sql = "insert into group |PLACEHOLDER TEXT| values |PLACEHOLDER TEXT| returning group_id";
         try {
-            int GroupId = jdbcTemplate.queryForObject(sql, int.class,
-                    newGroupDto.getGroupName(),
-                    newGroupDto.getInviteCode(),
-                    newGroupDto.getCreatedBy(),
-                    newGroupDto.getCreatedAt());
+            int GroupId = jdbcTemplate.queryForObject(sql, int.class);
             group = getGroupById(GroupId);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
@@ -53,13 +65,9 @@ public class JdbcGroupDao implements GroupDao{
         return group;
     }
 
-    private Group mapRowToGroup(SqlRowSet rs) {
+    private Group mapRowToGroup() {
         Group group = new Group();
-        group.setGroupId(rs.getInt("group_id"));
-        group.setGroupName(rs.getString("group_name"));
-        group.setInviteCode(rs.getString("invite_code"));
-        group.setCreatedBy(rs.getInt("created_by"));
-        group.setCreatedAt(rs.getString("created_at"));
         return group;
     }
 }
+>>>>>>> 2918b49 (create group and view group)

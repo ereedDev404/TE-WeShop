@@ -1,10 +1,13 @@
 package com.techelevator.dao;
 
 import com.techelevator.model.Group;
-import com.techelevator.model.NewGroupDto;
 
 public interface GroupDao {
     Group getGroupById(int id);
 
-    Group createGroup(NewGroupDto newGroupDto);
+    Group createGroup();
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 2918b49 (create group and view group)
