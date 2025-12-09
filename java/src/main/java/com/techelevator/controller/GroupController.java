@@ -2,6 +2,7 @@ package com.techelevator.controller;
 
 import com.techelevator.dao.GroupDao;
 import com.techelevator.model.Group;
+import com.techelevator.model.NewGroupDto;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,7 +23,7 @@ public class GroupController {
     }
 
     @RequestMapping(method = RequestMethod.POST)
-    public Group createGroup() {
-        return groupDao.createGroup();
+    public Group createGroup(@RequestBody NewGroupDto newGroupDto) {
+        return groupDao.createGroup(newGroupDto);
     }
 }
