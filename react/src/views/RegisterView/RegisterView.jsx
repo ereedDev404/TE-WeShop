@@ -16,7 +16,12 @@ export default function RegisterView() {
   const [confirmPassword, setConfirmPassword] = useState('');
 
   //store password validation status
-  const [passwordRules, setPasswordRules] = useState(null);
+  const [passwordRules, setPasswordRules] = useState({
+    length: false,
+    uppercase: false,
+    number: false,
+    specialCharacter: false,
+  });
 
   //function to validate password meets requirements
   function validatePassword(pw) {
@@ -26,7 +31,6 @@ export default function RegisterView() {
       number: /[0-9]/.test(pw),
       specialCharacter: /[!@#$%^&*]/.test(pw),
     };
-
     return {
       isValid: Object.values(rules).every(Boolean),
       rules,
@@ -77,7 +81,7 @@ export default function RegisterView() {
 
       <form onSubmit={handleSubmit}>
         <div className="form-control">
-          <label htmlFor="username">Username:</label>
+          <label htmlFor="username">Email Address:</label>
           <input
             type="text"
             id="username"
@@ -101,15 +105,13 @@ export default function RegisterView() {
             onChange={(event) => {
               const pw = event.target.value;
               setPassword(pw);
-
-              {/*check password as user types*/ }
               const { rules } = validatePassword(pw);
               setPasswordRules(rules);
             }}
           />
         </div>
 
-        {/*List of password requirements*/}
+        {/*List of password rules*/}
         {passwordRules && (
           <ul style={{ marginTop: '-10px', marginBottom: '10px' }}>
 
