@@ -15,9 +15,37 @@ export default function RegisterView() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
+  //store password validation status
+  const [passwordRules, setPasswordRules] = useState({
+    length: false,
+    uppercase: false,
+    number: false,
+    specialCharacter: false,
+  });
+
+  //function to validate password meets requirements
+  function validatePassword(pw) {
+    const rules = {
+      length: pw.length >= 8,
+      uppercase: /[A-Z]/.test(pw),
+      number: /[0-9]/.test(pw),
+      specialCharacter: /[!@#$%^&*]/.test(pw),
+    };
+    return {
+      isValid: Object.values(rules).every(Boolean),
+      rules,
+    };
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
 
+    const validation = validatePassword(password);
+
+    if (!validation.isValid) {
+      setNotification({ type: 'error', message: 'Password does not meet requirements.' });
+      return;
+    }
 
     // Validate the form data
     if (password !== confirmPassword) {
@@ -53,7 +81,7 @@ export default function RegisterView() {
 
       <form onSubmit={handleSubmit}>
         <div className="form-control">
-          <label htmlFor="username">Username:</label>
+          <label htmlFor="username">Email Address:</label>
           <input
             type="text"
             id="username"
@@ -74,9 +102,29 @@ export default function RegisterView() {
             value={password}
             size="50"
             required
-            onChange={(event) => setPassword(event.target.value)}
+            onChange={(event) => {
+              const pw = event.target.value;
+              setPassword(pw);
+              const { rules } = validatePassword(pw);
+              setPasswordRules(rules);
+            }}
           />
         </div>
+
+        {/*List of password rules*/}
+        {passwordRules && (
+          <ul style={{ marginTop: '-10px', marginBottom: '10px' }}>
+
+            <li className={passwordRules.length ? styles.ruleValid : styles.ruleInvalid}>
+              Must be at least 8 characters</li>
+            <li className={passwordRules.uppercase ? styles.ruleValid : styles.ruleInvalid}>
+              Must include an uppercase leter</li>
+            <li className={passwordRules.number ? styles.ruleValid : styles.ruleInvalid}>
+              Must include a number</li>
+            <li className={passwordRules.specialCharacter ? styles.ruleValid : styles.ruleInvalid}>
+              Must include a special character (!@#$%^&*)</li>
+          </ul>
+        )}
 
         <div className="form-control">
           <label htmlFor="confirmPassword">Confirm Password:</label>

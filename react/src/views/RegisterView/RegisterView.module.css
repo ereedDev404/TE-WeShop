@@ -2,3 +2,11 @@
     margin-left: 165px;
     margin-right: 15px;
 }
+
+.ruleValid {
+    color: green;
+}
+
+.ruleInvalid {
+    color: red;
+}
