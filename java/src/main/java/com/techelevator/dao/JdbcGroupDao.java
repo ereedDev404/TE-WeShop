@@ -47,8 +47,10 @@ public class JdbcGroupDao implements GroupDao{
         return group;
     }
 
-    private Group mapRowToGroup() {
+    private Group mapRowToGroup(SqlRowSet rs) {
         Group group = new Group();
+        JdbcGroupDao jdbcGroupDao = new JdbcGroupDao(jdbcTemplate);
+        group.setGroupId(rs.getInt("group_id"));
         return group;
     }
 }
