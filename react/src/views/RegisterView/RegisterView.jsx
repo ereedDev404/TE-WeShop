@@ -15,6 +15,24 @@ export default function RegisterView() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
+  //store password validation status
+  const [passwordRules, setPasswordRules] = useState(null);
+
+  //function to validate password meets requirements
+  function validatePassword(pw) {
+    const rules = {
+      length: pw.length >= 8,
+      uppercase: /[A-Z]/.test(pw),
+      number: /[0-9]/.test(pw),
+      specialCharacter: /[!@#$%^&*]/.test(pw),
+    };
+
+    return {
+      isValid: Object.values(rules).every(Boolean),
+      rules,
+    };
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
 
@@ -53,7 +71,7 @@ export default function RegisterView() {
 
       <form onSubmit={handleSubmit}>
         <div className="form-control">
-          <label htmlFor="username">Username:</label>
+          <label htmlFor="username">Email Address:</label>
           <input
             type="text"
             id="username"
@@ -77,6 +95,16 @@ export default function RegisterView() {
             onChange={(event) => setPassword(event.target.value)}
           />
         </div>
+
+        {/*List of password requirements*/}
+        {passwordRules && (
+          <ul style={{ color: 'red', marginTop: '-10px', marginBottom: '10px' }}>
+            {!passwordRules.length && <li>Must be at least 8 characters</li>}
+            {!passwordRules.uppercase && <li>Must include an uppercase leter</li>}
+            {!passwordRules.number && <li>Must include a number</li>}
+            {!passwordRules.specialCharacter && <li>Must include a special character (!@#$%^&*)</li>}
+          </ul>
+        )}
 
         <div className="form-control">
           <label htmlFor="confirmPassword">Confirm Password:</label>
