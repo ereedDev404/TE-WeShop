@@ -2,14 +2,12 @@ package com.techelevator.controller;
 
 import com.techelevator.dao.GroupDao;
 import com.techelevator.model.Group;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@CrossOrigin
 @RequestMapping("/api/group")
 public class GroupController {
     private GroupDao groupDao;
