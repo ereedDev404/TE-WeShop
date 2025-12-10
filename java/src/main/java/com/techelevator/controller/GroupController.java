@@ -1,0 +1,29 @@
+package com.techelevator.controller;
+
+import com.techelevator.dao.GroupDao;
+import com.techelevator.model.Group;
+import com.techelevator.model.NewGroupDto;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@CrossOrigin
+@RequestMapping("/api/group")
+public class GroupController {
+    private GroupDao groupDao;
+
+    public GroupController(GroupDao groupDao) {
+        this.groupDao = groupDao;
+    }
+
+    @RequestMapping(path = "/{id}", method = RequestMethod.GET)
+    public Group getGroup(@PathVariable int id) {
+        return groupDao.getGroupById(id);
+    }
+
+    @RequestMapping(method = RequestMethod.POST)
+    public Group createGroup(@RequestBody NewGroupDto newGroupDto) {
+        return groupDao.createGroup(newGroupDto);
+    }
+}
