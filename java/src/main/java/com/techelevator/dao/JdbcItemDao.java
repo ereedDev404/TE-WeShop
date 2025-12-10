@@ -1,5 +1,6 @@
 package com.techelevator.dao;
 
+import com.techelevator.model.Item;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
@@ -16,5 +17,13 @@ public class JdbcItemDao implements ItemDao {
     public void deleteItem(int listId, int itemId){
         String sql = "DELETE FROM list_item WHERE list_id = ? AND item_id = ?";
         jdbcTemplate.update(sql, listId, itemId);
+    }
+
+    @Override
+    public void updateItem(int listId, int itemId, Item updatedItem) {
+        String sql = "UPDATE list_item SET item_name = ?, quantity = ?, last_modified_by = ?, last_modified_at = NOW() " +
+                "WHERE list_id = ? AND item_id = ?";
+        jdbcTemplate.update(sql, updatedItem.getItemName(), updatedItem.getQuantity(),
+                updatedItem.getLastModifiedBy(), listId, itemId);
     }
 }
