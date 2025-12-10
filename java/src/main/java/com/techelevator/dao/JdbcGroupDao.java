@@ -21,7 +21,7 @@ public class JdbcGroupDao implements GroupDao{
     public Group getGroupById(int id) {
         //TODO: add functionality
         Group group = null;
-        String sql = "select * from group where group_id = ?;";
+        String sql = "select * from group_table where group_id = ?;";
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql, id);
             if (results.next()) {
@@ -37,13 +37,12 @@ public class JdbcGroupDao implements GroupDao{
     public Group createGroup(NewGroupDto newGroupDto) {
         //TODO: add functionality
         Group group = null;
-        String sql = "insert into group_table (group_name, invite_code, created_by, created_at) values (?,?,?,?) returning group_id";
+        String sql = "insert into group_table (group_name, invite_code, created_by) values (?,?,?) returning group_id";
         try {
             int GroupId = jdbcTemplate.queryForObject(sql, int.class,
                     newGroupDto.getGroupName(),
                     newGroupDto.getInviteCode(),
-                    newGroupDto.getCreatedBy(),
-                    newGroupDto.getCreatedAt());
+                    newGroupDto.getCreatedBy());
             group = getGroupById(GroupId);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
