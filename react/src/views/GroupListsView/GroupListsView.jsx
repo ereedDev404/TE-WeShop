@@ -19,33 +19,33 @@ export default function GroupListsView() {
         mockLists.sort((a, b) => a.name.localeCompare(b.name));
 
         setShoppingLists(mockLists);
-    }, { groupId });
+    }, [groupId]);
 
-    
+
     function handleListClick(listId) {   //placeholder for something like ()`/groups/${groupId}/lists/${listId}`)
         console.log("Clicked list:", listId);
     }
 
     return (
-        <div className ={styles.container}>
+        <div className={styles.container}>
             <h2>Shopping Lists</h2>
             {/* Empty UI State */}
             {shoppingLists.length === 0 && (
                 <div className={styles.emptyState}>
                     <p>No shopping lists yet.</p>
                     <button className={styles.createButton}>Create your first list</button>
-                    </div>
+                </div>
             )}
 
             {/* List of Shopping Lists*/}
             {shoppingLists.length > 0 && (
-            <ul className={styles.listWrapper}>
-                {shoppingLists.map(lists => (
-                    <li key={lists.id} style={{ marginBottom: "10px" }}>
-                        <strong>{lists.name}</strong> - {lists.items} items
-                    </li>
-                ))}
-            </ul>
+                <ul className={styles.listWrapper}>
+                    {shoppingLists.map(lists => (
+                        <li key={lists.id} style={{ marginBottom: "10px" }}>
+                            <strong>{lists.name}</strong> - {lists.items} items
+                        </li>
+                    ))}
+                </ul>
             )}
         </div>
     );

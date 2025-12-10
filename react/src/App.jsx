@@ -7,30 +7,32 @@ import UserProfileView from './views/UserProfileView/UserProfileView';
 import MainNav from './components/MainNav/MainNav';
 import ProtectedRoute from './components/ProtectedRoute';
 import GroupListsView from './views/GroupListsView/GroupListsView';
+import UserGroupsView from './views/UserGroupsView/UserGroupsView';
 
 export default function App() {
 
   return (
     <BrowserRouter>
       <div id="app">
-          <MainNav />
-          <main id="main-content">
-            <Routes>
-              <Route path="/" element={<HomeView />} />
-              <Route path="/login" element={<LoginView />} />
-              <Route path="/logout" element={<LogoutView />} />
-              <Route path="/register" element={<RegisterView />} />
-              <Route path ="/groups/:groupId/lists" element={<GroupListsView />} />
-              <Route
-                path="/userProfile"
-                element={
-                  <ProtectedRoute>
-                    <UserProfileView />
-                  </ProtectedRoute>
-                }
-              />
-            </Routes>
-          </main>
+        <MainNav />
+        <main id="main-content">
+          <Routes>
+            <Route path="/" element={<HomeView />} />
+            <Route path="/login" element={<LoginView />} />
+            <Route path="/logout" element={<LogoutView />} />
+            <Route path="/register" element={<RegisterView />} />
+            <Route path="/users/:userId/groups" element={<UserGroupsView />} /> {/*shows a user their groups*/}
+            <Route path="groups/:groupId/lists" element={<GroupListsView />} /> {/*shows the lists of a specific group*/}
+            <Route
+              path="/userProfile"
+              element={
+                <ProtectedRoute>
+                  <UserProfileView />
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </main>
       </div>
     </BrowserRouter>
   );
