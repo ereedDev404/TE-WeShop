@@ -38,12 +38,12 @@ Note: Spring Boot has been configured to run on port `9000` for this project ins
 
 ### Datasource
 
-A Datasource has been configured for you in `src/resources/application.properties`. It connects to the database using the `capstone_appuser` database user. You can change the itemName of this database if you want, but remember to change it here and in the `create.sh` script in the database folder:
+A Datasource has been configured for you in `src/resources/application.properties`. It connects to the database using the `capstone_appuser` database user. You can change the name of this database if you want, but remember to change it here and in the `create.sh` script in the database folder:
 
 ```
 # datasource connection properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/final_capstone
-spring.datasource.itemName=final_capstone
+spring.datasource.name=final_capstone
 spring.datasource.username=final_capstone_appuser
 spring.datasource.password=finalcapstone
 ```
