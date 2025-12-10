@@ -10,7 +10,6 @@ public class NewGroupDto {
         this.groupName = groupName;
         this.inviteCode = inviteCode;
         this.createdBy = createdBy;
-        this.createdAt = createdAt;
     }
 
     public String getGroupName() {
@@ -35,13 +34,5 @@ public class NewGroupDto {
 
     public void setCreatedBy(int createdBy) {
         this.createdBy = createdBy;
-    }
-
-    public String getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
     }
 }
