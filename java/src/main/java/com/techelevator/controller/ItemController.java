@@ -41,4 +41,9 @@ public class ItemController {
     public void deleteItemFromList(@PathVariable int listId, @PathVariable int itemId){
         itemDao.deleteItem(listId, itemId);
     }
+
+    @DeleteMapping("/lists/{listId}/items")
+    public void clearList(@PathVariable int listId){
+        itemDao.clearList(listId);
+    }
 }
