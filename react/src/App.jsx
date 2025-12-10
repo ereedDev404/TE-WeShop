@@ -8,6 +8,7 @@ import MainNav from './components/MainNav/MainNav';
 import ProtectedRoute from './components/ProtectedRoute';
 import GroupListsView from './views/GroupListsView/GroupListsView';
 import UserGroupsView from './views/UserGroupsView/UserGroupsView';
+import SinlgeListView from './views/SingleListView/SingleListView';
 
 export default function App() {
 
@@ -22,7 +23,8 @@ export default function App() {
             <Route path="/logout" element={<LogoutView />} />
             <Route path="/register" element={<RegisterView />} />
             <Route path="/users/:userId/groups" element={<UserGroupsView />} /> {/*shows a user their groups*/}
-            <Route path="groups/:groupId/lists" element={<GroupListsView />} /> {/*shows the lists of a specific group*/}
+            <Route path="/groups/:groupId/lists" element={<GroupListsView />} /> {/*shows the lists of a specific group*/}
+            <Route path="/lists/:listId" element={<SinlgeListView />} />
             <Route
               path="/userProfile"
               element={
