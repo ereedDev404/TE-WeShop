@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 
 
 
@@ -67,6 +67,7 @@ export default function UserGroupsView() {
                         <ul>
                             {group.lists.map(list => (
                                 <li key={list.id}>
+                                    <Link to={`/groups/${group.id}/lists`}>{group.name}</Link>
                                     {list.name} - {list.items} items
                                 </li>
                             ))}
