@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import styles from "./GroupListsView.module.css";
 
 
@@ -42,7 +42,9 @@ export default function GroupListsView() {
                 <ul className={styles.listWrapper}>
                     {shoppingLists.map(lists => (
                         <li key={lists.id} style={{ marginBottom: "10px" }}>
-                            <strong>{lists.name}</strong> - {lists.items} items
+                            <Link to={`/lists/${list.id}`}>
+                                <strong>{lists.name}</strong> - {lists.items} items
+                            </Link>
                         </li>
                     ))}
                 </ul>
