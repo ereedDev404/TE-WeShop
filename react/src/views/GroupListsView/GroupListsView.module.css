@@ -1,0 +1,61 @@
+.container{
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.listWrapper {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.listItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 16px;
+    margin-bottom: 12px;
+
+    border: 1px soldid whitesmoke;
+    border-radius: 6px;
+
+    background-color: whitesmoke;
+
+}
+
+.listItem:hover {
+    background-color: rgb(87, 192, 152);
+}
+
+.listName {
+    font-size: 1.1rem;
+}
+
+.itemCount {
+    color: palegreen;
+    font-size: 0.9rem;
+}
+
+/*Empty UI State*/
+.emptyState {
+    padding: 30px;
+    text-align: center;
+    color: lightslategray;
+    border: 1px dashed white;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+.createButton {
+    margin-top: 15px;
+    padding: 8px 16px;
+    background-color: rgb(65, 216, 65);
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+.createButton:hover {
+    background-color: #005fcc;
+}
