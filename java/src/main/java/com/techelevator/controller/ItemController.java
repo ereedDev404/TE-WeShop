@@ -1,7 +1,14 @@
 package com.techelevator.controller;
 
 import com.techelevator.dao.ItemDao;
+import com.techelevator.dao.UserDao;
+import com.techelevator.model.Item;
+import com.techelevator.model.User;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import java.security.Principal;
+import java.time.LocalDateTime;
 
 @RestController
 @CrossOrigin
@@ -9,10 +16,26 @@ import org.springframework.web.bind.annotation.*;
 public class ItemController {
 
     private ItemDao itemDao;
+    private UserDao userDao;
 
-    public ItemController(ItemDao itemDao){
+    public ItemController(ItemDao itemDao, UserDao userDao){
         this.itemDao = itemDao;
+        this.userDao = userDao;
     }
+
+    @PutMapping("/lists/{listId}/items/{itemId}")
+    public void updateItem(@PathVariable int listId, @PathVariable int itemId, @RequestBody Item updatedItem, Principal principal){
+
+        String username = principal.getName();
+        User currentUser = userDao.getUserByUsername(username);
+        int currentUserId = currentUser.getId();
+
+        updatedItem.setLastModifiedBy(currentUserId);
+        updatedItem.setLastModifiedAt(LocalDateTime.now());
+
+        itemDao.updateItem(listId, itemId, updatedItem);
+    }
+
 
     @DeleteMapping("/lists/{listId}/items/{itemId}")
     public void deleteItemFromList(@PathVariable int listId, @PathVariable int itemId){
