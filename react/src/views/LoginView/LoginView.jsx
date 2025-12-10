@@ -53,7 +53,7 @@ export default function LoginView() {
       <form onSubmit={handleSubmit}>
 
         <div className="form-control">
-          <label htmlFor="username">Email Address:</label>
+          <label htmlFor="username">Username:</label>
           <input type="text" id="username" value={username} size="50" required autoFocus autoComplete="username"
               onChange={(event) => setUsername(event.target.value)} />
         </div>

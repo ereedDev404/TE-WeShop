@@ -81,7 +81,7 @@ export default function RegisterView() {
 
       <form onSubmit={handleSubmit}>
         <div className="form-control">
-          <label htmlFor="username">Email Address:</label>
+          <label htmlFor="username">Username:</label>
           <input
             type="text"
             id="username"
