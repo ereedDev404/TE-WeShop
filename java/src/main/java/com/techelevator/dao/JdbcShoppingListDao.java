@@ -3,10 +3,13 @@ package com.techelevator.dao;
 import com.techelevator.exception.DaoException;
 import com.techelevator.model.NewShoppingListDto;
 import com.techelevator.model.ShoppingList;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.stereotype.Component;
+
+import java.time.LocalDate;
 
 @Component
 public class JdbcShoppingListDao implements ShoppingListDao{
@@ -42,6 +45,35 @@ public class JdbcShoppingListDao implements ShoppingListDao{
 
         shoppingList = getShoppingListById(newListId);
         return shoppingList;
+    }
+
+    @Override
+    public boolean claimList(int listId, int userId) {
+        //function is a boolean to check whether list in already claimed, not yet implemented
+        try {
+            String sqlUpdate = "update shopping_list set claimed_by = ?, claimed_at = ? " +
+                    "where list_id = ?;";
+            jdbcTemplate.update(sqlUpdate, userId, LocalDate.now(), listId);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("Data integrity violation", e);
+        }
+
+        return true;
+    }
+
+    @Override
+    public void unclaimList(int listId) {
+        try {
+            String sqlUpdate = "update shopping_list set claimed_by = null, claimed_at = null " +
+                    "where list_id = ?;";
+            jdbcTemplate.update(sqlUpdate, listId);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("Data integrity violation", e);
+        }
     }
 
     private ShoppingList mapRowToShoppingList(SqlRowSet rs) {
