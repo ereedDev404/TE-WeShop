@@ -34,7 +34,7 @@ public class JdbcGroupDao implements GroupDao{
     }
 
     @Override
-    public Group createGroup(NewGroupDto newGroupDto) {
+    public Group createGroup(NewGroupDto newGroupDto, int userId) {
         //TODO: add functionality
         Group group = null;
         String sql = "insert into group_table (group_name, invite_code, created_by) values (?,?,?) returning group_id";
@@ -42,7 +42,7 @@ public class JdbcGroupDao implements GroupDao{
             int GroupId = jdbcTemplate.queryForObject(sql, int.class,
                     newGroupDto.getGroupName(),
                     newGroupDto.getInviteCode(),
-                    newGroupDto.getCreatedBy());
+                    userId);
             group = getGroupById(GroupId);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);

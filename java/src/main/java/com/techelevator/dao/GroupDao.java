@@ -6,5 +6,5 @@ import com.techelevator.model.NewGroupDto;
 public interface GroupDao {
     Group getGroupById(int id);
 
-    Group createGroup(NewGroupDto newGroupDto);
+    Group createGroup(NewGroupDto newGroupDto, int userId);
 }
