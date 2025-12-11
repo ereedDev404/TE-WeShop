@@ -9,6 +9,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.stereotype.Component;
 
+import java.security.Principal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -54,12 +55,12 @@ public class JdbcShoppingListDao implements ShoppingListDao{
     }
 
     @Override
-    public ShoppingList createShoppingList(NewShoppingListDto newShoppingList) {
+    public ShoppingList createShoppingList(NewShoppingListDto newShoppingList, int userId) {
         ShoppingList shoppingList = null;
         String sql = "insert into shopping_list (group_id, list_name, created_by) " +
                 "values (?, ?, ?) returning list_id;";
         int newListId = jdbcTemplate.queryForObject(sql, int.class, newShoppingList.getGroupId(),
-                newShoppingList.getListName(), newShoppingList.getCreatedBy());
+                newShoppingList.getListName(), userId);
 
         shoppingList = getShoppingListById(newListId);
         return shoppingList;
