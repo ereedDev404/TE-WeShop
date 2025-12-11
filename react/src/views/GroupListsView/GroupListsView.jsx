@@ -22,10 +22,6 @@ export default function GroupListsView() {
     }, [groupId]);
 
 
-    function handleListClick(listId) {   //placeholder for something like ()`/groups/${groupId}/lists/${listId}`)
-        console.log("Clicked list:", listId);
-    }
-
     return (
         <div className={styles.container}>
             <h2>Shopping Lists</h2>
@@ -40,10 +36,10 @@ export default function GroupListsView() {
             {/* List of Shopping Lists*/}
             {shoppingLists.length > 0 && (
                 <ul className={styles.listWrapper}>
-                    {shoppingLists.map(lists => (
-                        <li key={lists.id} style={{ marginBottom: "10px" }}>
+                    {shoppingLists.map(list => (
+                        <li key={list.id} style={{ marginBottom: "10px" }}>
                             <Link to={`/lists/${list.id}`}>
-                                <strong>{lists.name}</strong> - {lists.items} items
+                                <strong>{list.name}</strong> - {list.items} items
                             </Link>
                         </li>
                     ))}
