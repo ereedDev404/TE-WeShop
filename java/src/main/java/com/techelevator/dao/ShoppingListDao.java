@@ -8,7 +8,7 @@ import java.util.List;
 public interface ShoppingListDao {
     ShoppingList getShoppingListById(int id);
 
-    ShoppingList createShoppingList(NewShoppingListDto newShoppingList);
+    ShoppingList createShoppingList(NewShoppingListDto newShoppingList, int userId);
 
     boolean claimList(int listId, int userId);
 
