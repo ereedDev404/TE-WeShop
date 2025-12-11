@@ -16,7 +16,7 @@ export default function UserGroupsView() {
                 setError(null);
 
                 //Fetch the user's groups
-                const groupsRes = await fetch(`http://localhost:9000/users/${userId}/groups`);
+                const groupsRes = await fetch(`http://localhost:9000/users/groups`);
                 if (!groupsRes.ok) throw new Error("Failed to retrieve groups");
 
 
