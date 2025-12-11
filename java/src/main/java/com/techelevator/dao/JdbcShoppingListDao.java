@@ -10,6 +10,8 @@ import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Component
 public class JdbcShoppingListDao implements ShoppingListDao{
@@ -33,6 +35,22 @@ public class JdbcShoppingListDao implements ShoppingListDao{
             throw new DaoException("Unable to connect to server or database", e);
         }
         return shoppingList;
+    }
+
+    @Override
+    public List<ShoppingList> getLists(int groupId) {
+        List<ShoppingList> output = new ArrayList<>();
+        String sql = "select * from shopping_list where group_id = ?;";
+        try {
+
+            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, groupId);
+            while (results.next()) {
+                output.add(mapRowToShoppingList(results));
+            }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+        return output;
     }
 
     @Override

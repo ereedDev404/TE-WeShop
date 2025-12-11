@@ -3,6 +3,8 @@ package com.techelevator.dao;
 import com.techelevator.model.NewShoppingListDto;
 import com.techelevator.model.ShoppingList;
 
+import java.util.List;
+
 public interface ShoppingListDao {
     ShoppingList getShoppingListById(int id);
 
@@ -11,4 +13,6 @@ public interface ShoppingListDao {
     boolean claimList(int listId, int userId);
 
     void unclaimList(int listId);
+
+    List<ShoppingList> getLists(int groupId);
 }
