@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
+import styles from "./SingleListView.module.css";
 
 export default function SingleListView() {
     const { listId } = useParams();
@@ -10,7 +11,8 @@ export default function SingleListView() {
     const [list, setList] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-   
+
+
     useEffect(() => {
         async function fetchList() {
             try {
@@ -27,10 +29,10 @@ export default function SingleListView() {
                 setLoading(false);
             }
         }
-            fetchList();
+        fetchList();
     }, [listId]);
 
-          
+
     async function handleClaim() {
         if (!currentUser) return; // Safety check
 
@@ -72,9 +74,19 @@ export default function SingleListView() {
 
     return (
         <div>
-            <h2>{list.name}</h2>
-
-            {/*Claim Status on UI*/}
+            {/*List name and claim Status using colored circle.*/}
+            <h2>
+                {list.name}
+                <span
+                    className={`${styles.pill} ${isClaimed ? styles.claimed : styles.available
+                        }`}
+                >
+                    {isClaimed
+                        ? `Claimed by ${list.claimedByUsername || "User #" + list.claimedBy}`
+                        : "Available"}
+                </span>
+            </h2>
+            {/* claim / unclaim UI */}
             <div>
                 {!isClaimed && (
                     <>
