@@ -35,7 +35,7 @@ export default function SingleListView() {
         if (!currentUser) return; // Safety check
 
         try {
-            const response = await fetch(`http://localhost:9000/api/list/${listId}/claim`, {
+            const response = await fetch(`http://localhost:9000/api/${listId}/claim`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ userId: currentUser.id })
