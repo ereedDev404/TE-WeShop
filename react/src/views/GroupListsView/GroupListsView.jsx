@@ -17,7 +17,7 @@ export default function GroupListsView() {
                 setError(null);
 
                 //Fetch the group's list
-                const response = await fetch(`http://localhost:9000/group/${groupId}/lists`);
+                const response = await fetch(`http://localhost:9000/api/group/${groupId}/lists`);
 
                 if (!response.ok){
                     throw new Error("Network not responding");
