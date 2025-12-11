@@ -30,8 +30,9 @@ public class ShoppingListController {
     }
 
     @RequestMapping(method = RequestMethod.POST)
-    public ShoppingList createList(@RequestBody NewShoppingListDto newShoppingList) {
-        return shoppingListDao.createShoppingList(newShoppingList);
+    public ShoppingList createList(@RequestBody NewShoppingListDto newShoppingList, Principal principal) {
+        User currentUser = userDao.getUserByUsername(principal.getName());
+        return shoppingListDao.createShoppingList(newShoppingList, currentUser.getId());
     }
 
     @RequestMapping(path = "/{listId}/claim", method = RequestMethod.PUT)
