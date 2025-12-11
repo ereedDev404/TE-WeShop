@@ -1,11 +1,14 @@
 package com.techelevator.controller;
 
 import com.techelevator.dao.ShoppingListDao;
+import com.techelevator.dao.UserDao;
 import com.techelevator.model.Item;
 import com.techelevator.model.NewShoppingListDto;
 import com.techelevator.model.ShoppingList;
+import com.techelevator.model.User;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -14,9 +17,11 @@ import java.util.List;
 public class ShoppingListController {
 
     private ShoppingListDao shoppingListDao;
+    private UserDao userDao;
 
-    public ShoppingListController(ShoppingListDao shoppingListDao) {
+    public ShoppingListController(ShoppingListDao shoppingListDao, UserDao userDao) {
         this.shoppingListDao = shoppingListDao;
+        this.userDao = userDao;
     }
 
     @RequestMapping(path = "/{id}", method = RequestMethod.GET)
@@ -27,5 +32,16 @@ public class ShoppingListController {
     @RequestMapping(method = RequestMethod.POST)
     public ShoppingList createList(@RequestBody NewShoppingListDto newShoppingList) {
         return shoppingListDao.createShoppingList(newShoppingList);
+    }
+
+    @RequestMapping(path = "/{listId}/claim", method = RequestMethod.PUT)
+    public boolean claim(@PathVariable int listId, Principal principal) {
+        User currentUser = userDao.getUserByUsername(principal.getName());
+        return shoppingListDao.claimList(listId, currentUser.getId());
+    }
+
+    @RequestMapping(path = "/{listId}/unclaim", method = RequestMethod.PUT)
+    public void unclaim(@PathVariable int listId) {
+        shoppingListDao.unclaimList(listId);
     }
 }
