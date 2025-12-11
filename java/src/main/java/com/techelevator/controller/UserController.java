@@ -1,7 +1,9 @@
 package com.techelevator.controller;
 
+import com.techelevator.dao.GroupDao;
 import com.techelevator.dao.UserDao;
 import com.techelevator.exception.DaoException;
+import com.techelevator.model.Group;
 import com.techelevator.model.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
@@ -30,9 +32,11 @@ import java.util.List;
 public class UserController {
 
     private UserDao userDao;
+    private GroupDao groupDao;
 
-    public UserController(UserDao userDao) {
+    public UserController(UserDao userDao, GroupDao groupDao) {
         this.userDao = userDao;
+        this.groupDao = groupDao;
     }
 
     @PreAuthorize("hasRole('ADMIN')")
@@ -75,6 +79,20 @@ public class UserController {
         }
 
         return user;
+    }
+
+    @GetMapping(path = "/groups")
+    public List<Group> getGroups(Principal principal) {
+        List<Group> output = new ArrayList<>();
+        User currentUser = userDao.getUserByUsername(principal.getName());
+
+        try {
+            output = groupDao.getGroupsByUserId(currentUser.getId());
+        }
+        catch (DaoException e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+        }
+        return output;
     }
 
 }
