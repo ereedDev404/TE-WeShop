@@ -9,11 +9,13 @@ import ProtectedRoute from './components/ProtectedRoute';
 import GroupListsView from './views/GroupListsView/GroupListsView';
 import UserGroupsView from './views/UserGroupsView/UserGroupsView';
 import SinlgeListView from './views/SingleListView/SingleListView';
+import { AuthProvider } from './context/AuthContext';
 
 export default function App() {
 
   return (
     <BrowserRouter>
+    <AuthProvider> {/*can share logged-in user across app*/}
       <div id="app">
         <MainNav />
         <main id="main-content">
@@ -36,6 +38,7 @@ export default function App() {
           </Routes>
         </main>
       </div>
+      </AuthProvider>
     </BrowserRouter>
   );
 }

@@ -1,51 +1,47 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
 
-
-export default function SinlgeListView() {
+export default function SingleListView() {
     const { listId } = useParams();
+    const { currentUser } = useContext(AuthContext);
+
     const [list, setList] = useState(null);
     const [loading, setLoading] = useState(true);
-
-    //TODO: Replace with actual loggied in user ID 
-    const currentUserId = 5;
-
+    const [error, setError] = useState(null);
+   
     useEffect(() => {
         async function fetchList() {
             try {
-                const response = await fetch(`http://localhost:9000/api/list/%{listId}`);
+                const response = await fetch(`http://localhost:9000/api/list/${listId}`)
+                if (!response.ok)
+                    throw new Error("Failed to retrieve list");
                 const data = await response.json();
                 setList(data);
-            } catch (err) {
-                console.error("Using mock list");
 
-                //Mock list data to be replaced
-                setList({
-                    id: listId,
-                    name: "Grocers",
-                    claimedBy: null,  // or a userId
-                    items: [
-                        { id: 1, name: "Milk", qty: 1 },
-                        { id: 2, name: "Eggs", qty: 1 },
-                        { id: 3, name: "Bread", qty: 2 },
-                    ]
-                });
+            } catch (err) {
+                console.error("Failed to retrieve list:", err);
+                setError("Could not load list");
             } finally {
                 setLoading(false);
             }
         }
-
-        fetchList();
+            fetchList();
     }, [listId]);
 
+          
     async function handleClaim() {
+        if (!currentUser) return; // Safety check
+
         try {
-            const response = await fetch(`http:localhost:9000/api/list/${listId}/claim`, {
+            const response = await fetch(`http://localhost:9000/api/list/${listId}/claim`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ userId: currentUserId })
+                body: JSON.stringify({ userId: currentUser.id })
             });
 
+            if (!response.ok) throw new Error("Claim failed");
             const updatedList = await response.json();
             setList(updatedList);
         } catch (err) {
@@ -55,10 +51,11 @@ export default function SinlgeListView() {
 
     async function handleUnclaim() {
         try {
-            const response = await fetch(`http:localhost:9000/api/list/${listId}/unclaim`, {
+            const response = await fetch(`http://localhost:9000/api/list/${listId}/unclaim`, {
                 method: "PUT"
             });
 
+            if (!response.ok) throw new Error("Unclaim failed");
             const updatedList = await response.json();
             setList(updatedList);
         } catch (err) {
@@ -67,10 +64,11 @@ export default function SinlgeListView() {
     }
 
     if (loading) return <p>Loading list...</p>;
+    if (error) return <p>{error}</p>;
     if (!list) return <p>List not found</p>;
 
     const isClaimed = list.claimedBy !== null;
-    const isClaimedByme = list.claimedby === currentUserId;
+    const isClaimedByMe = list.claimedBy === currentUser.id;
 
     return (
         <div>
@@ -78,20 +76,20 @@ export default function SinlgeListView() {
 
             {/*Claim Status on UI*/}
             <div>
-                {listClaimed && (
+                {!isClaimed && (
                     <>
                         <p>This list is not claimed</p>
                         <button onClick={handleClaim}>Claim this list</button>
                     </>
                 )}
 
-                {isClaimed && !isClaimedByme && (
+                {isClaimed && !isClaimedByMe && (
                     <p>
                         This list is claimed by <strong>User #{list.claimedBy}</strong> {/* . ?*/}
                     </p>
                 )}
 
-                {isClaimedByme && (
+                {isClaimedByMe && (
                     <>
                         <p>You have claimed this list</p>
                         <button onClick={handleUnclaim}>Unclaim</button>
