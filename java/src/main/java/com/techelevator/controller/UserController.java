@@ -50,6 +50,19 @@ public class UserController {
         return users;
     }
 
+    @RequestMapping(path = "/me", method = RequestMethod.GET)
+    public User getCurrentUser(Principal principal) {
+        User output = null;
+
+        try {
+            output = userDao.getUserByUsername(principal.getName());
+        }
+        catch (DaoException e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+        }
+        return output;
+    }
+
     @RequestMapping(path = "/{userId}", method = RequestMethod.GET)
     public User getById(@PathVariable int userId, Principal principal) {
         User user = null;
