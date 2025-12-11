@@ -7,4 +7,6 @@ public interface GroupDao {
     Group getGroupById(int id);
 
     Group createGroup(NewGroupDto newGroupDto);
+
+    int removeGroupById(int id);
 }

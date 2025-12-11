@@ -3,6 +3,8 @@ package com.techelevator.controller;
 import com.techelevator.dao.GroupDao;
 import com.techelevator.model.Group;
 import com.techelevator.model.NewGroupDto;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,8 +24,9 @@ public class GroupController {
         return groupDao.getGroupById(id);
     }
 
+    @ResponseStatus(HttpStatus.CREATED)
     @RequestMapping(method = RequestMethod.POST)
-    public Group createGroup(@RequestBody NewGroupDto newGroupDto) {
+    public Group createGroup(@Valid @RequestBody NewGroupDto newGroupDto) {
         return groupDao.createGroup(newGroupDto);
     }
 }
