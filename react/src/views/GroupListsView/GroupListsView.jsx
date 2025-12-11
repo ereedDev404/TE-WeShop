@@ -19,7 +19,7 @@ export default function GroupListsView() {
                 //Fetch the group's list
                 const response = await fetch(`http://localhost:9000/api/group/${groupId}/lists`);
 
-                if (!response.ok){
+                if (!response.ok) {
                     throw new Error("Network not responding");
                 }
 
@@ -42,7 +42,7 @@ export default function GroupListsView() {
 
     if (loading) {
         return <p>Loading shopping lists...</p>;
-}
+    }
     if (error) {
         return <p>{error}</p>
     }
@@ -63,8 +63,17 @@ export default function GroupListsView() {
                     {shoppingLists.map(list => (
                         <li key={list.id} style={{ marginBottom: "10px" }}>
                             <Link to={`/lists/${list.id}`}>
-                                <strong>{list.name}</strong> - {list.items} items
+                                <strong>{list.name}</strong>
                             </Link>
+
+                            {/* Claim status colored cirlce*/}
+                            <span className={`$styles.pill} ${list.claimedBy ? styles.claimed : styles.available
+                                }`}
+                            >
+                                {list.claimedBy
+                                    ? `Claimed by ${list.claimedByUsername || "User #" + list.claimedBy}`
+                                    : "Available"}
+                            </span>
                         </li>
                     ))}
                 </ul>

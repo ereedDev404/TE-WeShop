@@ -72,7 +72,19 @@ export default function UserGroupsView() {
                                         <Link to={`/groups/${group.id}/lists/${list.id}`}>
                                             {list.name}
                                         </Link>
-                                        {" "} - {list.items} items
+
+                                        {/* Claim status colored cirlce*/}
+                                        <span 
+                                    className={list.claimedBy ? "status-claimed" : "status-open"}
+                                style={{ marginLeft: "10px" }}
+                                >
+                                    {list.claimedBy
+                                    ? 'Claimed by User #${list.claimedBy}'
+                                    : "Available"}
+                                </span>
+                                        <span style={{ marginLeft: "8px"}}>
+                                            {list.items} items
+                                        </span>
                                     </li>
                                 ))}
                             </ul>
