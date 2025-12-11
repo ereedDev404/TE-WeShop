@@ -7,6 +7,7 @@ import com.techelevator.model.Group;
 import com.techelevator.model.NewGroupDto;
 import com.techelevator.model.ShoppingList;
 import com.techelevator.model.User;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -31,6 +32,7 @@ public class GroupController {
         return groupDao.getGroupById(id);
     }
 
+    @PreAuthorize("isAuthenticated()")
     @RequestMapping(method = RequestMethod.POST)
     public Group createGroup(@RequestBody NewGroupDto newGroupDto, Principal principal) {
         User currentUser = userDao.getUserByUsername(principal.getName());
