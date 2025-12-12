@@ -4,7 +4,7 @@ public class NewGroupDto {
     private String groupName;
     private String inviteCode;
 
-    public NewGroupDto(String groupName, String inviteCode, int createdBy, String createdAt) {
+    public NewGroupDto(String groupName, String inviteCode) {
         this.groupName = groupName;
         this.inviteCode = inviteCode;
     }

@@ -9,6 +9,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import GroupListsView from './views/GroupListsView/GroupListsView';
 import UserGroupsView from './views/UserGroupsView/UserGroupsView';
 import SingleListView from './views/SingleListView/SingleListView';
+import CreateGroupView from './views/CreateGroupView/CreateGroupView'
 import { AuthProvider } from './context/AuthContext';
 
 export default function App() {
@@ -35,6 +36,7 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
+            <Route path="/createGroup" element={<CreateGroupView />} /> {/*page for creating new groups*/}
           </Routes>
         </main>
       </div>
