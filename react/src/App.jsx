@@ -8,7 +8,7 @@ import MainNav from './components/MainNav/MainNav';
 import ProtectedRoute from './components/ProtectedRoute';
 import GroupListsView from './views/GroupListsView/GroupListsView';
 import UserGroupsView from './views/UserGroupsView/UserGroupsView';
-import SinlgeListView from './views/SingleListView/SingleListView';
+import SingleListView from './views/SingleListView/SingleListView';
 import CreateGroupView from './views/CreateGroupView/CreateGroupView'
 import { AuthProvider } from './context/AuthContext';
 

@@ -13,9 +13,16 @@ export default function CreateGroupView() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const userId = parseInt(localStorage.getItem("user"));
+    const user = JSON.parse(localStorage.getItem("user"));
+    const userId = user?.id;
 
     if (!userId) {
+      setMessage("Log in to create group");
+      return;
+    }
+
+    const token = localStorage.getItem("token");
+    if (!token) {
       setMessage("Log in to create group");
       return;
     }
@@ -25,7 +32,10 @@ export default function CreateGroupView() {
     try {
       const response = await fetch("http://localhost:9000/api/group", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
         body: JSON.stringify(groupData),
       });
 
@@ -33,13 +43,12 @@ export default function CreateGroupView() {
         setMessage("Group created successfully!");
 
         //redirect to homepage
-        setTimeout(() => {
-          navigate("/");
-        }, 1000);
+        setTimeout(() => navigate("/"), 1000);
 
         //clear form
         setName("");
         setInviteCode("");
+        
       } else {
         setMessage("Failed to create group. Please try again.");
       }
@@ -70,7 +79,7 @@ export default function CreateGroupView() {
         />
         <br />
         <button type="submit">
-          Create Group
+          Submit
         </button>
       </form>
     </div>
