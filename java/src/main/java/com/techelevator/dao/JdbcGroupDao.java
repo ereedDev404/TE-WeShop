@@ -72,6 +72,20 @@ public class JdbcGroupDao implements GroupDao{
         return group;
     }
 
+    @Override
+    public int removeGroupById(int id) {
+        int numberOfRows = 0;
+        String sql = "delete from group_table where group_id = ?";
+        try {
+            numberOfRows = jdbcTemplate.update(sql, id);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("Data integrity violation", e);
+        }
+        return numberOfRows;
+    }
+
     private Group mapRowToGroup(SqlRowSet rs) {
         Group group = new Group();
         group.setGroupId(rs.getInt("group_id"));
