@@ -34,8 +34,11 @@ public class JdbcItemDao implements ItemDao {
     }
 
     @Override
-    public void clearList(int listId){
+    public void clearListAndRelease(int listId){
         String sql = "DELETE FROM list_item WHERE list_id = ?";
         jdbcTemplate.update(sql,listId);
+
+        String unclaimSql = "UPDATE shopping_list SET claimed_by = NULL WHERE id = ?";
+        jdbcTemplate.update(unclaimSql, listId);
     }
 }

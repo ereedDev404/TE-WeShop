@@ -8,7 +8,7 @@ public interface ItemDao {
 
     void updateItem(int listId, int itemId, Item updatedItem);
 
-    void clearList(int listId);
+    void clearListAndRelease(int listId);
 
     void addItem(int listId, Item item);
 
