@@ -3,12 +3,10 @@ package com.techelevator.model;
 public class NewGroupDto {
     private String groupName;
     private String inviteCode;
-    private int createdBy;
 
-    public NewGroupDto(String groupName, String inviteCode, int createdBy) {
+    public NewGroupDto(String groupName, String inviteCode) {
         this.groupName = groupName;
         this.inviteCode = inviteCode;
-        this.createdBy = createdBy;
     }
 
     public String getGroupName() {
@@ -25,13 +23,5 @@ public class NewGroupDto {
 
     public void setInviteCode(String inviteCode) {
         this.inviteCode = inviteCode;
-    }
-
-    public int getCreatedBy() {
-        return createdBy;
-    }
-
-    public void setCreatedBy(int createdBy) {
-        this.createdBy = createdBy;
     }
 }
