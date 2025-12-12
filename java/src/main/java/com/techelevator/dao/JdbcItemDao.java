@@ -14,6 +14,12 @@ public class JdbcItemDao implements ItemDao {
     }
 
     @Override
+    public void addItem(int listId, Item item){
+        String sql = "INSERT INTO list_item (list_id, item_name, quantity, added_by) VALUES (?, ?, ?, ?)";
+        jdbcTemplate.update(sql, listId, item.getItemName(), item.getQuantity(), item.getAddedBy());
+    }
+
+    @Override
     public void deleteItem(int listId, int itemId){
         String sql = "DELETE FROM list_item WHERE list_id = ? AND item_id = ?";
         jdbcTemplate.update(sql, listId, itemId);
