@@ -15,7 +15,7 @@ public class JdbcItemDao implements ItemDao {
 
     @Override
     public void addItem(int listId, Item item){
-        String sql = "INSERT INTO list_item (list_id, item_name, quantity, added_by) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO list_item (list_id, item_name, quantity, added_by, added_at) VALUES (?, ?, ?, ?, NOW())";
         jdbcTemplate.update(sql, listId, item.getItemName(), item.getQuantity(), item.getAddedBy());
     }
 
