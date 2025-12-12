@@ -23,6 +23,14 @@ public class ItemController {
         this.userDao = userDao;
     }
 
+    @PostMapping("/lists/{listId}/items")
+    public void addItemToList(@PathVariable int listId, @RequestBody Item item, Authentication authentication){
+        String username = authentication.getName();
+        int userId = userDao.getUserByUsername(username).getId();
+        item.setAddedBy(userId);
+        itemDao.addItem(listId, item);
+    }
+
     @PutMapping("/lists/{listId}/items/{itemId}")
     public void updateItem(@PathVariable int listId, @PathVariable int itemId, @RequestBody Item updatedItem, Principal principal){
 
