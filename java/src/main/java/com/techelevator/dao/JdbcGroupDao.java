@@ -9,6 +9,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Component
 public class JdbcGroupDao implements GroupDao{
     private final JdbcTemplate jdbcTemplate;
@@ -34,7 +37,24 @@ public class JdbcGroupDao implements GroupDao{
     }
 
     @Override
-    public Group createGroup(NewGroupDto newGroupDto) {
+    public List<Group> getGroupsByUserId(int userId) {
+        List<Group> output = new ArrayList<>();
+        String sql = "select * from group_table " +
+                "join group_member on group_member.group_id = group_table.group_id " +
+                "where user_id = ?;";
+        try {
+            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, userId);
+            while (results.next()) {
+                output.add(mapRowToGroup(results));
+            }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+        return output;
+    }
+
+    @Override
+    public Group createGroup(NewGroupDto newGroupDto, int userId) {
         //TODO: add functionality
         Group group = null;
         String sql = "insert into group_table (group_name, invite_code, created_by) values (?,?,?) returning group_id";
@@ -42,7 +62,7 @@ public class JdbcGroupDao implements GroupDao{
             int GroupId = jdbcTemplate.queryForObject(sql, int.class,
                     newGroupDto.getGroupName(),
                     newGroupDto.getInviteCode(),
-                    newGroupDto.getCreatedBy());
+                    userId);
             group = getGroupById(GroupId);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);

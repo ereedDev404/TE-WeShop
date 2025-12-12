@@ -6,45 +6,79 @@ import styles from "./GroupListsView.module.css";
 export default function GroupListsView() {
     const { groupId } = useParams(); //placeholder for API request
     const [shoppingLists, setShoppingLists] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
-    //Mock data until API is ready
+
     useEffect(() => {
-        const mockLists = [
-            { id: 1, name: "Lowe's", items: 4 },
-            { id: 2, name: "Pharmacy", items: 2 },
-            { id: 3, name: "Groceries", items: 15 },
-        ];
+        async function fetchGroupList() {
+            try {
+                setLoading(true);
+                setError(null);
 
-        //Sorting list alphabetically
-        mockLists.sort((a, b) => a.name.localeCompare(b.name));
+                //Fetch the group's list
+                const response = await fetch(`http://localhost:9000/api/group/${groupId}/lists`);
 
-        setShoppingLists(mockLists);
+                if (!response.ok) {
+                    throw new Error("Network not responding");
+                }
+
+                const data = await response.json();
+
+                //Sort list alphabetically
+                data.sort((a, b) => a.name.localeCompare(b.name));
+
+
+                setShoppingLists(data);
+            } catch (err) {
+                console.error("Failed to retrieve lists", err);
+                setError("Failed to load shopping list. Please try again later.")
+            } finally {
+                setLoading(false);
+            }
+        }
+        fetchGroupList();
     }, [groupId]);
+
+    if (loading) {
+        return <p>Loading shopping lists...</p>;
+    }
+    if (error) {
+        return <p>{error}</p>
+    }
 
 
     return (
         <div className={styles.container}>
             <h2>Shopping Lists</h2>
             {/* Empty UI State */}
-            {shoppingLists.length === 0 && (
+            {shoppingLists.length === 0 ? (
                 <div className={styles.emptyState}>
                     <p>No shopping lists yet.</p>
                     <button className={styles.createButton}>Create your first list</button>
                 </div>
-            )}
+            ) : (
 
-            {/* List of Shopping Lists*/}
-            {shoppingLists.length > 0 && (
                 <ul className={styles.listWrapper}>
                     {shoppingLists.map(list => (
                         <li key={list.id} style={{ marginBottom: "10px" }}>
                             <Link to={`/lists/${list.id}`}>
-                                <strong>{list.name}</strong> - {list.items} items
+                                <strong>{list.name}</strong>
                             </Link>
+
+                            {/* Claim status colored cirlce*/}
+                            <span className={`$styles.pill} ${list.claimedBy ? styles.claimed : styles.available
+                                }`}
+                            >
+                                {list.claimedBy
+                                    ? `Claimed by ${list.claimedByUsername || "User #" + list.claimedBy}`
+                                    : "Available"}
+                            </span>
                         </li>
                     ))}
                 </ul>
             )}
         </div>
     );
+
 }

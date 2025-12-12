@@ -3,10 +3,16 @@ package com.techelevator.dao;
 import com.techelevator.exception.DaoException;
 import com.techelevator.model.NewShoppingListDto;
 import com.techelevator.model.ShoppingList;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.stereotype.Component;
+
+import java.security.Principal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Component
 public class JdbcShoppingListDao implements ShoppingListDao{
@@ -33,15 +39,60 @@ public class JdbcShoppingListDao implements ShoppingListDao{
     }
 
     @Override
-    public ShoppingList createShoppingList(NewShoppingListDto newShoppingList) {
+    public List<ShoppingList> getLists(int groupId) {
+        List<ShoppingList> output = new ArrayList<>();
+        String sql = "select * from shopping_list where group_id = ?;";
+        try {
+
+            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, groupId);
+            while (results.next()) {
+                output.add(mapRowToShoppingList(results));
+            }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+        return output;
+    }
+
+    @Override
+    public ShoppingList createShoppingList(NewShoppingListDto newShoppingList, int userId) {
         ShoppingList shoppingList = null;
         String sql = "insert into shopping_list (group_id, list_name, created_by) " +
                 "values (?, ?, ?) returning list_id;";
         int newListId = jdbcTemplate.queryForObject(sql, int.class, newShoppingList.getGroupId(),
-                newShoppingList.getListName(), newShoppingList.getCreatedBy());
+                newShoppingList.getListName(), userId);
 
         shoppingList = getShoppingListById(newListId);
         return shoppingList;
+    }
+
+    @Override
+    public boolean claimList(int listId, int userId) {
+        //function is a boolean to check whether list in already claimed, not yet implemented
+        try {
+            String sqlUpdate = "update shopping_list set claimed_by = ?, claimed_at = ? " +
+                    "where list_id = ?;";
+            jdbcTemplate.update(sqlUpdate, userId, LocalDate.now(), listId);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("Data integrity violation", e);
+        }
+
+        return true;
+    }
+
+    @Override
+    public void unclaimList(int listId) {
+        try {
+            String sqlUpdate = "update shopping_list set claimed_by = null, claimed_at = null " +
+                    "where list_id = ?;";
+            jdbcTemplate.update(sqlUpdate, listId);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("Data integrity violation", e);
+        }
     }
 
     private ShoppingList mapRowToShoppingList(SqlRowSet rs) {
