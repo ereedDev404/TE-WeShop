@@ -10,5 +10,6 @@ public interface ItemDao {
 
     void clearList(int listId);
 
+    void addItem(int listId, Item item);
 
 }
