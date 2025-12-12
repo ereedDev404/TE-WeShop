@@ -10,5 +10,7 @@ public interface GroupDao {
 
     Group createGroup(NewGroupDto newGroupDto, int userId);
 
+    int removeGroupById(int id);
+
     List<Group> getGroupsByUserId(int userId);
 }
