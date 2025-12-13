@@ -24,15 +24,18 @@ main {
 #app {
     width: 100%;
     display: grid;
-    grid-template-columns: 200px 2rem 1fr;
+    grid-template-columns: 200px 1fr;
     grid-template-areas:
-        "header header header"
-        "nav . main"
-        "footer footer footer";
+        "header header"
+        "nav main"
+        "footer footer";
+    min-height: 100vh;
 }
 
-#main-content{
+#main-content {
     grid-area: main;
+    position: relative;
+    /*red line lays over top*/
 }
 
 #app-header {
@@ -172,7 +175,8 @@ tbody {
     border: 1px solid rgb(136, 193, 231);
 }
 
-th, td {
+th,
+td {
     padding: 0.5rem;
     text-align: left;
 }
