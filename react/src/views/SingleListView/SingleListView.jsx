@@ -112,8 +112,8 @@ export default function SingleListView() {
             <h3>Items</h3>
             <ul>
                 {list.items.map(item => (
-                    <li key={item.id}>
-                        {item.name} - {item.qty}
+                    <li key={item.itemId}>
+                        {item.itemName} - {item.quantity}
                     </li>
                 ))}
             </ul>
