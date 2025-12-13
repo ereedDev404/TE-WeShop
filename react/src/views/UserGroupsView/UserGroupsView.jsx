@@ -64,7 +64,7 @@ export default function UserGroupsView() {
 
 
                         {group.lists.length === 0 ? (
-                            <p>No lists yet</p>
+                            <p>No lists yet</p> 
                         ) : (
                             <ul>
                                 {group.lists.map(list => (
