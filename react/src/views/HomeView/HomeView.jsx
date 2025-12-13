@@ -15,12 +15,8 @@ export default function HomeView() {
       <h1>Home</h1>
       <br />
       <p>Welcome to the home page!</p>
-<<<<<<< Updated upstream
-    <div className={styles.heroBackground}>
-=======
       <br />
       <div className={styles.heroBackground}>
->>>>>>> Stashed changes
       <div className={styles.heroPanel}></div>
       <div className={styles.container}>
         <h1 className={styles.title}>WeShop</h1>
