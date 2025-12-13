@@ -4,6 +4,12 @@ import styles from "./HomeView.module.css";
 
 export default function HomeView() {
 
+  const navigate = useNavigate();
+
+  const goToCreateGroup = () => {
+    navigate("/createGroup");
+  };
+
   return (
     <div>
       <h1>Home</h1>

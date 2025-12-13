@@ -8,7 +8,8 @@ import MainNav from './components/MainNav/MainNav';
 import ProtectedRoute from './components/ProtectedRoute';
 import GroupListsView from './views/GroupListsView/GroupListsView';
 import UserGroupsView from './views/UserGroupsView/UserGroupsView';
-import SinlgeListView from './views/SingleListView/SingleListView';
+import SingleListView from './views/SingleListView/SingleListView';
+import CreateGroupView from './views/CreateGroupView/CreateGroupView'
 import { AuthProvider } from './context/AuthContext';
 
 export default function App() {
@@ -26,7 +27,7 @@ export default function App() {
             <Route path="/register" element={<RegisterView />} />
             <Route path="/users/:userId/groups" element={<UserGroupsView />} /> {/*shows a user their groups*/}
             <Route path="/groups/:groupId/lists" element={<GroupListsView />} /> {/*shows the lists of a specific group*/}
-            <Route path="/lists/:listId" element={<SinlgeListView />} />
+            <Route path="/lists/:listId" element={<SingleListView />} />
             <Route
               path="/userProfile"
               element={
@@ -35,6 +36,7 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
+            <Route path="/createGroup" element={<CreateGroupView />} /> {/*page for creating new groups*/}
           </Routes>
         </main>
       </div>

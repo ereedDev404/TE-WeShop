@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 
 @RestController
 @CrossOrigin
-@RequestMapping("/api")
+@RequestMapping("/api/list")
 public class ItemController {
 
     private ItemDao itemDao;
@@ -23,7 +23,15 @@ public class ItemController {
         this.userDao = userDao;
     }
 
-    @PutMapping("/lists/{listId}/items/{itemId}")
+    @PostMapping("/{listId}/items")
+    public void addItemToList(@PathVariable int listId, @RequestBody Item item, Authentication authentication){
+        String username = authentication.getName();
+        int userId = userDao.getUserByUsername(username).getId();
+        item.setAddedBy(userId);
+        itemDao.addItem(listId, item);
+    }
+
+    @PutMapping("/{listId}/items/{itemId}")
     public void updateItem(@PathVariable int listId, @PathVariable int itemId, @RequestBody Item updatedItem, Principal principal){
 
         String username = principal.getName();
@@ -37,8 +45,13 @@ public class ItemController {
     }
 
 
-    @DeleteMapping("/lists/{listId}/items/{itemId}")
+    @DeleteMapping("/{listId}/items/{itemId}")
     public void deleteItemFromList(@PathVariable int listId, @PathVariable int itemId){
         itemDao.deleteItem(listId, itemId);
+    }
+
+    @DeleteMapping("/{listId}/items")
+    public void clearListAndRelease(@PathVariable int listId){
+        itemDao.clearListAndRelease(listId);
     }
 }
