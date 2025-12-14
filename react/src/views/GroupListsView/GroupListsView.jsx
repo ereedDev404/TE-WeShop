@@ -45,6 +45,7 @@ export default function GroupListsView() {
 
                 //clear form
                 setListName("");
+                window.location.reload(false);
             } else {
                 setMessage("Failed to create list. Please try again.");
             }
@@ -119,8 +120,8 @@ export default function GroupListsView() {
 
                 <ul className={styles.listWrapper}>
                     {shoppingLists.map(list => (
-                        <li key={list.id} style={{ marginBottom: "10px" }}>
-                            <Link to={`/list/${list.id}`}>
+                        <li key={list.listId} style={{ marginBottom: "10px" }}>
+                            <Link to={`/list/${list.listId}`}>
                                 <strong>{list.listName}</strong>
                             </Link>
 
