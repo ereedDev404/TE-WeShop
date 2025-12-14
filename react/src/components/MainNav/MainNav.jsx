@@ -8,13 +8,20 @@ export default function MainNav() {
   return (
     <nav id="main-nav" className="nav-list">
       <div className="nav-link">
-        <NavLink to="/">Home</NavLink>
+        <NavLink to="/">
+          Home
+        </NavLink>
       </div>
       {user ? (
         <>
           <div className="nav-link">
             <NavLink to="/userProfile">
               Profile
+            </NavLink>
+          </div>
+          <div className='nav-link'>
+            <NavLink to={`/users/${user.id}/groups`}>
+              My Groups
             </NavLink>
           </div>
           <div className="nav-link">
