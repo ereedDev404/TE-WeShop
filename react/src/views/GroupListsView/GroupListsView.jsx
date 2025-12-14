@@ -8,7 +8,51 @@ export default function GroupListsView() {
     const [shoppingLists, setShoppingLists] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [message, setMessage] = useState("");
+    const [listName, setListName] = useState("");
 
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        const user = JSON.parse(localStorage.getItem("user"));
+        const userId = user?.id;
+
+        if (!userId) {
+            setMessage("Log in to create list");
+            return;
+        }
+
+        const token = localStorage.getItem("token");
+        if (!token) {
+            setMessage("Log in to create list");
+            return;
+        }
+
+        const listData = { groupId:groupId, listName:listName };
+
+        try {
+            const response = await fetch("http://localhost:9000/api/list", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(listData),
+            });
+
+            if (response.ok) {
+                setMessage("List created successfully!");
+
+                //clear form
+                setListName("");
+            } else {
+                setMessage("Failed to create list. Please try again.");
+            }
+        } catch (error) {
+            console.error("Error creating list:", error);
+            setMessage("Error connecting to server.");
+        }
+    };
 
     useEffect(() => {
         async function fetchGroupList() {
@@ -51,6 +95,10 @@ export default function GroupListsView() {
     return (
         <div className={styles.container}>
             <h2>Shopping Lists</h2>
+            <h3>Create a new shopping list</h3>
+            <br />
+            <form></form>
+
             {/* Empty UI State */}
             {shoppingLists.length === 0 ? (
                 <div className={styles.emptyState}>
