@@ -29,11 +29,7 @@ main {
         "header header"
         "nav main"
         "footer footer";
-<<<<<<< Updated upstream
-    min-height: 100vh;
-=======
         min-height: 100vh;
->>>>>>> Stashed changes
 }
 
 #main-content {
