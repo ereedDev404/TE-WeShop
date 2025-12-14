@@ -14,7 +14,7 @@ export default function HomeView() {
       navigate("/login");
       return;
     }
-    navigate("/createGroup");
+    navigate("/group/create");
   };
 
   return (
