@@ -81,7 +81,9 @@ export default function UserGroupsView() {
 
                 groups.map(group => (
                     <div key={group.groupId}>
-                        <h3>{group.groupName}</h3>
+                        <Link to={`/groups/${group.groupId}/lists`}>
+                            <h3>{group.groupName}</h3>
+                        </Link>
 
 
                         {group.lists.length === 0 ? (
