@@ -81,18 +81,4 @@ public class UserController {
         return user;
     }
 
-    @GetMapping(path = "/groups")
-    public List<Group> getGroups(Principal principal) {
-        List<Group> output = new ArrayList<>();
-        User currentUser = userDao.getUserByUsername(principal.getName());
-
-        try {
-            output = groupDao.getGroupsByUserId(currentUser.getId());
-        }
-        catch (DaoException e) {
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
-        }
-        return output;
-    }
-
 }
