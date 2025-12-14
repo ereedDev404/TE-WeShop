@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 
 
 
@@ -8,6 +8,13 @@ export default function UserGroupsView() {
     const [groups, setGroups] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+
+    const navigate = useNavigate();
+    
+      const goToJoinGroup = () => {
+        navigate("/group/join");
+      };
+    
 
     useEffect(() => {
         async function fetchGroupsAndLists() {
@@ -63,6 +70,10 @@ export default function UserGroupsView() {
     return (
         <div>
             <h2>Users Groups And Lists</h2>
+
+            <button onClick={goToJoinGroup}>
+                Join Group
+            </button>
 
             {groups.length === 0 ? (
                 <p>No groups found.</p>
