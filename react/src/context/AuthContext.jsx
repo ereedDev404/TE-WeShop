@@ -13,7 +13,17 @@ export function AuthProvider({ children }) {
     useEffect(() => {
         async function fetchCurrentUser() {
             try {
-                const response = await fetch("http://localhost:9000/api/users/me"); //TODO change endpoint
+                const token = localStorage.getItem("token");
+                if (!token) {
+                    //setMessage("Log in to retrieve groups");
+                    return;
+                }
+                const response = await fetch("http://localhost:9000/api/users/me", {
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                }); //TODO change endpoint
                 if (!response.ok) throw new Error("Failed to get current user");
                 const data = await response.json();
                 setCurrentUser(data);

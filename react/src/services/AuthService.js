@@ -16,7 +16,7 @@ export default {
   },
 
   getUserProfile(userId) {
-    return axios.get(`/users/${userId}`);
+    return axios.get(`/api/users/${userId}`);
   },
 
 }
