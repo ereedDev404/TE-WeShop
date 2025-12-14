@@ -14,9 +14,19 @@ export default function UserGroupsView() {
             try {
                 setLoading(true);
                 setError(null);
+                const token = localStorage.getItem("token");
+                if (!token) {
+                    //setMessage("Log in to retrieve groups");
+                    return;
+                }
 
                 //Fetch the user's groups
-                const groupsRes = await fetch(`http://localhost:9000/users/groups`);
+                const groupsRes = await fetch(`http://localhost:9000/api/users/groups`, {
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                });
                 if (!groupsRes.ok) throw new Error("Failed to retrieve groups");
 
 
@@ -25,7 +35,7 @@ export default function UserGroupsView() {
                 //Fetch lists for each group
                 const groupsWithLists = await Promise.all(
                     groupsData.map(async (group) => {
-                        const listsRes = await fetch(`http://localhost:9000/api/group/${group.id}/lists`);
+                        const listsRes = await fetch(`http://localhost:9000/api/group/${group.groupId}/lists`);
                         if (!listsRes.ok) throw new Error(`Failed to retrieve lists for group ${group.id}`);
 
                         const listsData = await listsRes.json();
@@ -59,30 +69,30 @@ export default function UserGroupsView() {
             ) : (
 
                 groups.map(group => (
-                    <div key={group.id}>
-                        <h3>{group.name}</h3>
+                    <div key={group.groupId}>
+                        <h3>{group.groupName}</h3>
 
 
                         {group.lists.length === 0 ? (
-                            <p>No lists yet</p> 
+                            <p>No lists yet</p>
                         ) : (
                             <ul>
                                 {group.lists.map(list => (
                                     <li key={list.id}>
-                                        <Link to={`/groups/${group.id}/lists`}>
+                                        <Link to={`/groups/${group.groupId}/lists`}>
                                             {list.name}
                                         </Link>
 
                                         {/* Claim status colored cirlce*/}
-                                        <span 
-                                    className={list.claimedBy ? "status-claimed" : "status-open"}
-                                style={{ marginLeft: "10px" }}
-                                >
-                                    {list.claimedBy
-                                    ? 'Claimed by User #${list.claimedBy}'
-                                    : "Available"}
-                                </span>
-                                        <span style={{ marginLeft: "8px"}}>
+                                        <span
+                                            className={list.claimedBy ? "status-claimed" : "status-open"}
+                                            style={{ marginLeft: "10px" }}
+                                        >
+                                            {list.claimedBy
+                                                ? 'Claimed by User #${list.claimedBy}'
+                                                : "Available"}
+                                        </span>
+                                        <span style={{ marginLeft: "8px" }}>
                                             {list.items} items
                                         </span>
                                     </li>
