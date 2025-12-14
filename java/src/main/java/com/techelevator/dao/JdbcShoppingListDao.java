@@ -1,5 +1,6 @@
 package com.techelevator.dao;
 
+import com.techelevator.dao.ItemDao;
 import com.techelevator.exception.DaoException;
 import com.techelevator.model.NewShoppingListDto;
 import com.techelevator.model.ShoppingList;
@@ -18,9 +19,11 @@ import java.util.List;
 public class JdbcShoppingListDao implements ShoppingListDao{
 
     private final JdbcTemplate jdbcTemplate;
+    private final ItemDao itemDao;
 
-    public JdbcShoppingListDao(JdbcTemplate jdbcTemplate) {
+    public JdbcShoppingListDao(JdbcTemplate jdbcTemplate, ItemDao itemDao) {
         this.jdbcTemplate = jdbcTemplate;
+        this.itemDao = itemDao;
     }
 
     @Override
@@ -31,6 +34,7 @@ public class JdbcShoppingListDao implements ShoppingListDao{
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql, id);
             if (results.next()) {
                 shoppingList = mapRowToShoppingList(results);
+                shoppingList.setItems(itemDao.getItemsByListId(id));
             }
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
