@@ -2,6 +2,7 @@ package com.techelevator.dao;
 
 import com.techelevator.exception.DaoException;
 import com.techelevator.model.Group;
+import com.techelevator.model.GroupMemberDto;
 import com.techelevator.model.NewGroupDto;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
@@ -10,6 +11,7 @@ import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @Component
@@ -63,6 +65,8 @@ public class JdbcGroupDao implements GroupDao{
                     newGroupDto.getGroupName(),
                     newGroupDto.getInviteCode(),
                     userId);
+            GroupMemberDto foundingMember = new GroupMemberDto(GroupId, userId, "admin");
+            createGroupMember(foundingMember); //adds user as admin to group
             group = getGroupById(GroupId);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
@@ -70,6 +74,23 @@ public class JdbcGroupDao implements GroupDao{
             throw new DaoException("Data integrity violation", e);
         }
         return group;
+    }
+
+    @Override
+    public void createGroupMember(GroupMemberDto member){
+        String sql = "insert into group_member (group_id, user_id, role, status, joined_at) values (?,?,?,?,?)";
+        try {
+            jdbcTemplate.update(sql,
+                    member.getGroupId(),
+                    member.getUserId(),
+                    member.getRole(),
+                    "active",  //user is added as active
+                    new Date()); //new date is "now"
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("Data integrity violation", e);
+        }
     }
 
     @Override

@@ -28,7 +28,7 @@ import java.util.List;
 @RestController
 @CrossOrigin
 @PreAuthorize("isAuthenticated()")
-@RequestMapping( path = "/users")
+@RequestMapping( path = "/api/users")
 public class UserController {
 
     private UserDao userDao;
