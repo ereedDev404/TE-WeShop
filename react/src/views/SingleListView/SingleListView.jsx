@@ -8,14 +8,14 @@ export default function SingleListView() {
     const { listId } = useParams();
     const { currentUser } = useContext(AuthContext);
 
-    const [list, setList] = useState(null);
+    const [list, setList] = useState({items:[]});
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
 
-    useEffect(() => {
-        async function fetchList() {
+      async function fetchList() {
             try {
+                setLoading(true);
                 const response = await fetch(`http://localhost:9000/api/list/${listId}`)
                 if (!response.ok)
                     throw new Error("Failed to retrieve list");
@@ -29,23 +29,23 @@ export default function SingleListView() {
                 setLoading(false);
             }
         }
+
+
+    useEffect(() => {
         fetchList();
     }, [listId]);
 
 
     async function handleClaim() {
-        if (!currentUser) return; // Safety check
+      //  if (!currentUser) return; // Safety check
 
         try {
-            const response = await fetch(`http://localhost:9000/api/${listId}/claim`, {
+            const response = await fetch(`http://localhost:9000/api/list/${listId}/claim`, {
                 method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ userId: currentUser.id })
             });
 
             if (!response.ok) throw new Error("Claim failed");
-            const updatedList = await response.json();
-            setList(updatedList);
+            fetchList();
         } catch (err) {
             console.error("Failed to claim list", err);
         }
@@ -58,8 +58,9 @@ export default function SingleListView() {
             });
 
             if (!response.ok) throw new Error("Unclaim failed");
-            const updatedList = await response.json();
-            setList(updatedList);
+       //     const updatedList = await response.json();
+       //     setList(updatedList);
+            fetchList();
         } catch (err) {
             console.error("Failed to unclaim list:", err);
         }
@@ -69,14 +70,14 @@ export default function SingleListView() {
     if (error) return <p>{error}</p>;
     if (!list) return <p>List not found</p>;
 
-    const isClaimed = list.claimedBy !== null;
-    const isClaimedByMe = list.claimedBy === currentUser.id;
+    const isClaimed = list.claimedBy && list.claimedBy !== 0;
+    const isClaimedByMe = currentUser && list.claimedBy === currentUser.id;
 
     return (
         <div>
             {/*List name and claim Status using colored circle.*/}
             <h2>
-                {list.name}
+                {list.listName}
                 <span
                     className={`${styles.pill} ${isClaimed ? styles.claimed : styles.available
                         }`}
@@ -111,11 +112,13 @@ export default function SingleListView() {
             {/* Items */}
             <h3>Items</h3>
             <ul>
-                {list.items.map(item => (
+                {Array.isArray(list.items) &&
+                list.items.map(item => (
                     <li key={item.itemId}>
                         {item.itemName} - {item.quantity}
                     </li>
-                ))}
+                ))
+                }
             </ul>
         </div>
     );

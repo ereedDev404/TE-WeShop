@@ -27,7 +27,7 @@ export default function App() {
             <Route path="/register" element={<RegisterView />} />
             <Route path="/users/:userId/groups" element={<UserGroupsView />} /> {/*shows a user their groups*/}
             <Route path="/groups/:groupId/lists" element={<GroupListsView />} /> {/*shows the lists of a specific group*/}
-            <Route path="/lists/:listId" element={<SingleListView />} />
+            <Route path="/list/:listId" element={<SingleListView />} />
             <Route
               path="/userProfile"
               element={

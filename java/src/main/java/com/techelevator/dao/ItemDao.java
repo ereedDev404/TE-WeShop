@@ -2,6 +2,8 @@ package com.techelevator.dao;
 
 import com.techelevator.model.Item;
 
+import java.util.List;
+
 public interface ItemDao {
 
     void deleteItem(int listId, int itemId);
@@ -12,4 +14,5 @@ public interface ItemDao {
 
     void addItem(int listId, Item item);
 
+    List<Item> getItemsByListId(int id);
 }

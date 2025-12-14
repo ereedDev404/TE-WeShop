@@ -2,7 +2,11 @@ package com.techelevator.dao;
 
 import com.techelevator.model.Item;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Component
 public class JdbcItemDao implements ItemDao {
@@ -17,6 +21,22 @@ public class JdbcItemDao implements ItemDao {
     public void addItem(int listId, Item item){
         String sql = "INSERT INTO list_item (list_id, item_name, quantity, added_by, added_at) VALUES (?, ?, ?, ?, NOW())";
         jdbcTemplate.update(sql, listId, item.getItemName(), item.getQuantity(), item.getAddedBy());
+    }
+
+    @Override
+    public List<Item> getItemsByListId(int id) {
+        List<Item> items = new ArrayList<>();
+        String sql = "SELECT item_id, item_name, quantity, added_by, added_at FROM list_item WHERE list_id = ? ORDER BY item_id";
+        SqlRowSet results = jdbcTemplate.queryForRowSet(sql, id);
+        while(results.next()) {
+            Item item = new Item();
+            item.setItemId(results.getInt("item_id"));
+            item.setItemName(results.getString("item_name"));
+            item.setQuantity(results.getInt("quantity"));
+            item.setAddedBy(results.getInt("added_by"));
+            item.setAddedAt(results.getTimestamp("added_at").toLocalDateTime());
+            items.add(item);
+        } return items;
     }
 
     @Override

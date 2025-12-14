@@ -26,7 +26,7 @@ export default function GroupListsView() {
                 const data = await response.json();
 
                 //Sort list alphabetically
-                data.sort((a, b) => a.name.localeCompare(b.name));
+                data.sort((a, b) => a.listName.localeCompare(b.listName));
 
 
                 setShoppingLists(data);
@@ -62,12 +62,12 @@ export default function GroupListsView() {
                 <ul className={styles.listWrapper}>
                     {shoppingLists.map(list => (
                         <li key={list.id} style={{ marginBottom: "10px" }}>
-                            <Link to={`/lists/${list.id}`}>
-                                <strong>{list.name}</strong>
+                            <Link to={`/list/${list.id}`}>
+                                <strong>{list.listName}</strong>
                             </Link>
 
                             {/* Claim status colored cirlce*/}
-                            <span className={`$styles.pill} ${list.claimedBy ? styles.claimed : styles.available
+                            <span className={`${styles.pill} ${list.claimedBy ? styles.claimed : styles.available
                                 }`}
                             >
                                 {list.claimedBy
