@@ -9,7 +9,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 import GroupListsView from './views/GroupListsView/GroupListsView';
 import UserGroupsView from './views/UserGroupsView/UserGroupsView';
 import SingleListView from './views/SingleListView/SingleListView';
-import CreateGroupView from './views/CreateGroupView/CreateGroupView'
+import CreateGroupView from './views/CreateGroupView/CreateGroupView';
+import JoinGroupView from './views/JoinGroupView/JoinGroupView';
 import { AuthProvider } from './context/AuthContext';
 
 export default function App() {
@@ -36,7 +37,8 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
-            <Route path="/createGroup" element={<CreateGroupView />} /> {/*page for creating new groups*/}
+            <Route path="/group/create" element={<CreateGroupView />} /> {/*page for creating new groups*/}
+            <Route path="/group/join" element={<JoinGroupView />} /> {/*page for joining groups*/}
           </Routes>
         </main>
       </div>

@@ -7,7 +7,14 @@ export default function HomeView() {
   const navigate = useNavigate();
 
   const goToCreateGroup = () => {
-    navigate("/createGroup");
+    const user = JSON.parse(localStorage.getItem("user"));
+    const userId = user?.id;
+
+    if (!userId) {
+      navigate("/login");
+      return;
+    }
+    navigate("/group/create");
   };
 
   return (

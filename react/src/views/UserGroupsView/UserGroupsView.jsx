@@ -12,9 +12,10 @@ export default function UserGroupsView() {
 
     const navigate = useNavigate();
     
-    const goToGroupLists = (groupId) => {
-        navigate(`/groups/${groupId}/lists`);
-    };
+      const goToJoinGroup = () => {
+        navigate("/group/join");
+      };
+    
 
     useEffect(() => {
         async function fetchGroupsAndLists() {
@@ -72,6 +73,10 @@ export default function UserGroupsView() {
     return (
         <div>
             <h2>Users Groups And Lists</h2>
+
+            <button onClick={goToJoinGroup}>
+                Join Group
+            </button>
 
             {groups.length === 0 ? (
                 <p>No groups found.</p>
