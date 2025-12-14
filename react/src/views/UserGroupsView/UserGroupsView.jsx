@@ -12,6 +12,11 @@ export default function UserGroupsView() {
 
     const navigate = useNavigate();
     
+        const goToGroupLists = (groupId) => {
+            navigate(`/groups/${groupId}/lists`);
+        };
+
+
       const goToJoinGroup = () => {
         navigate("/group/join");
       };
