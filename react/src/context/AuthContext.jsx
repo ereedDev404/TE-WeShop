@@ -32,6 +32,7 @@ export function AuthProvider({ children }) {
             }
         }
         fetchCurrentUser();
+       // setCurrentUser(null);
     }, []);
 
     return (
