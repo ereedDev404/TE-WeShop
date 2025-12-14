@@ -97,7 +97,17 @@ export default function GroupListsView() {
             <h2>Shopping Lists</h2>
             <h3>Create a new shopping list</h3>
             <br />
-            <form></form>
+            <form onSubmit={handleSubmit}>
+                <label>List Name:</label>
+                <input
+                    type="text"
+                    value={listName}
+                    onChange={(e) => setListName(e.target.value)}
+                    required
+                />
+                <br />
+                <button type="submit">Create</button>
+            </form>
 
             {/* Empty UI State */}
             {shoppingLists.length === 0 ? (
