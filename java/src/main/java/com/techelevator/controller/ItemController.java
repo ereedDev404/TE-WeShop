@@ -4,6 +4,7 @@ import com.techelevator.dao.ItemDao;
 import com.techelevator.dao.UserDao;
 import com.techelevator.model.Item;
 import com.techelevator.model.User;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,6 +13,7 @@ import java.time.LocalDateTime;
 
 @RestController
 @CrossOrigin
+@PreAuthorize("isAuthenticated()")
 @RequestMapping("/api/list")
 public class ItemController {
 
@@ -24,8 +26,8 @@ public class ItemController {
     }
 
     @PostMapping("/{listId}/items")
-    public void addItemToList(@PathVariable int listId, @RequestBody Item item, Authentication authentication){
-        String username = authentication.getName();
+    public void addItemToList(@PathVariable int listId, @RequestBody Item item, Principal principal){
+        String username = principal.getName();
         int userId = userDao.getUserByUsername(username).getId();
         item.setAddedBy(userId);
         itemDao.addItem(listId, item);
