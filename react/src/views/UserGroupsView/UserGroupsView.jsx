@@ -21,6 +21,10 @@ export default function UserGroupsView() {
         navigate("/group/join");
     };
 
+    const goToLeaveGroup = (inviteCode) => {
+        navigate(`/groups/leave/${inviteCode}`);
+    }
+
 
     useEffect(() => {
         async function fetchGroupsAndLists() {
