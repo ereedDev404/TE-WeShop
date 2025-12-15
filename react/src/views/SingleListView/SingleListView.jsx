@@ -9,7 +9,7 @@ export default function SingleListView() {
     const { listId } = useParams();
     const { currentUser } = useContext(AuthContext);
 
-    const [list, setList] = useState({items:[]});
+    const [list, setList] = useState({ items: [] });
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -61,7 +61,7 @@ export default function SingleListView() {
 
 
     async function handleClaim() {
-      //  if (!currentUser) return; // Safety check
+        //  if (!currentUser) return; // Safety check
 
         try {
             await axios.put(`http://localhost:9000/api/list/${listId}/claim`);

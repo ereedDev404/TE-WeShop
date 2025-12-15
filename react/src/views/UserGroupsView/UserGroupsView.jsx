@@ -11,16 +11,16 @@ export default function UserGroupsView() {
     const [error, setError] = useState(null);
 
     const navigate = useNavigate();
-    
-        const goToGroupLists = (groupId) => {
-            navigate(`/groups/${groupId}/lists`);
-        };
+
+    const goToGroupLists = (groupId) => {
+        navigate(`/groups/${groupId}/lists`);
+    };
 
 
-      const goToJoinGroup = () => {
+    const goToJoinGroup = () => {
         navigate("/group/join");
-      };
-    
+    };
+
 
     useEffect(() => {
         async function fetchGroupsAndLists() {
@@ -48,7 +48,14 @@ export default function UserGroupsView() {
                 //Fetch lists for each group
                 const groupsWithLists = await Promise.all(
                     groupsData.map(async (group) => {
-                        const listsRes = await fetch(`http://localhost:9000/api/group/${group.groupId}/lists`);
+                        const listsRes = await fetch(`http://localhost:9000/api/group/${group.groupId}/lists`, {
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": `Bearer ${token}`
+                            },
+                        }
+
+                        );
                         if (!listsRes.ok) throw new Error(`Failed to retrieve lists for group ${group.id}`);
 
                         const listsData = await listsRes.json();
@@ -99,7 +106,7 @@ export default function UserGroupsView() {
                         ) : (
                             <ul>
                                 {group.lists.map(list => (
-                                    <li key={list.id}>
+                                    <li key={list.listId}>
                                         <Link to={`/groups/${group.groupId}/lists`}>
                                             {list.name}
                                         </Link>
