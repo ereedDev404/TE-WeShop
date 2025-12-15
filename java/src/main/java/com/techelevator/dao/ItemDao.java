@@ -15,4 +15,6 @@ public interface ItemDao {
     void addItem(int listId, Item item);
 
     List<Item> getItemsByListId(int id);
+
+    void toggleItemChecked(int listId, int itemId);
 }
