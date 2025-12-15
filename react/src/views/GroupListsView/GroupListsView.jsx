@@ -60,9 +60,14 @@ export default function GroupListsView() {
             try {
                 setLoading(true);
                 setError(null);
-
+                const token = localStorage.getItem("token");
                 //Fetch the group's list
-                const response = await fetch(`http://localhost:9000/api/group/${groupId}/lists`);
+                const response = await fetch(`http://localhost:9000/api/group/${groupId}/lists`,{
+                    headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                });
 
                 if (!response.ok) {
                     throw new Error("Network not responding");

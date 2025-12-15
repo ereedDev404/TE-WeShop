@@ -8,27 +8,33 @@ export default function SingleListView() {
     const { listId } = useParams();
     const { currentUser } = useContext(AuthContext);
 
-    const [list, setList] = useState({items:[]});
+    const [list, setList] = useState({ items: [] });
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
 
-      async function fetchList() {
-            try {
-                setLoading(true);
-                const response = await fetch(`http://localhost:9000/api/list/${listId}`)
-                if (!response.ok)
-                    throw new Error("Failed to retrieve list");
-                const data = await response.json();
-                setList(data);
+    async function fetchList() {
+        try {
+            setLoading(true);
+            const token = localStorage.getItem("token");
+            const response = await fetch(`http://localhost:9000/api/list/${listId}`, {
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+            })
+            if (!response.ok)
+                throw new Error("Failed to retrieve list");
+            const data = await response.json();
+            setList(data);
 
-            } catch (err) {
-                console.error("Failed to retrieve list:", err);
-                setError("Could not load list");
-            } finally {
-                setLoading(false);
-            }
+        } catch (err) {
+            console.error("Failed to retrieve list:", err);
+            setError("Could not load list");
+        } finally {
+            setLoading(false);
         }
+    }
 
 
     useEffect(() => {
@@ -37,11 +43,17 @@ export default function SingleListView() {
 
 
     async function handleClaim() {
-      //  if (!currentUser) return; // Safety check
+        //  if (!currentUser) return; // Safety check
 
         try {
+            const token = localStorage.getItem("token");
+
             const response = await fetch(`http://localhost:9000/api/list/${listId}/claim`, {
                 method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
             });
 
             if (!response.ok) throw new Error("Claim failed");
@@ -53,13 +65,19 @@ export default function SingleListView() {
 
     async function handleUnclaim() {
         try {
+            const token = localStorage.getItem("token");
+
             const response = await fetch(`http://localhost:9000/api/list/${listId}/unclaim`, {
-                method: "PUT"
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
             });
 
             if (!response.ok) throw new Error("Unclaim failed");
-       //     const updatedList = await response.json();
-       //     setList(updatedList);
+            //     const updatedList = await response.json();
+            //     setList(updatedList);
             fetchList();
         } catch (err) {
             console.error("Failed to unclaim list:", err);
@@ -113,11 +131,11 @@ export default function SingleListView() {
             <h3>Items</h3>
             <ul>
                 {Array.isArray(list.items) &&
-                list.items.map(item => (
-                    <li key={item.itemId}>
-                        {item.itemName} - {item.quantity}
-                    </li>
-                ))
+                    list.items.map(item => (
+                        <li key={item.itemId}>
+                            {item.itemName} - {item.quantity}
+                        </li>
+                    ))
                 }
             </ul>
         </div>

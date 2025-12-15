@@ -38,6 +38,21 @@ public class JdbcGroupDao implements GroupDao{
         return group;
     }
 
+    public Group getGroupByInvitationCode(String inviteCode){
+        Group group = null;
+        String sql = "select * from group_table where invite_code = ?;";
+        try{
+            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, inviteCode);
+            if(results.next()){
+                group = mapRowToGroup(results);
+            }
+        }
+        catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+        return group;
+    }
+
     @Override
     public List<Group> getGroupsByUserId(int userId) {
         List<Group> output = new ArrayList<>();
@@ -78,8 +93,13 @@ public class JdbcGroupDao implements GroupDao{
 
     @Override
     public void createGroupMember(GroupMemberDto member){
+        String alreadyExistsSql = "select count(*) from group_member where group_id = ? and user_id = ?;";
         String sql = "insert into group_member (group_id, user_id, role, status, joined_at) values (?,?,?,?,?)";
         try {
+            int count = jdbcTemplate.queryForObject(alreadyExistsSql, int.class, member.getGroupId(), member.getUserId());
+            if(count > 0) {
+                return;
+            }
             jdbcTemplate.update(sql,
                     member.getGroupId(),
                     member.getUserId(),

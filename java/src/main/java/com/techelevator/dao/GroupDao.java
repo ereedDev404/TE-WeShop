@@ -9,6 +9,8 @@ import java.util.List;
 public interface GroupDao {
     Group getGroupById(int id);
 
+    Group getGroupByInvitationCode(String inviteCode);
+
     Group createGroup(NewGroupDto newGroupDto, int userId);
 
     int removeGroupById(int id);
