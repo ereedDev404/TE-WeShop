@@ -6,6 +6,7 @@ import com.techelevator.model.Item;
 import com.techelevator.model.NewShoppingListDto;
 import com.techelevator.model.ShoppingList;
 import com.techelevator.model.User;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -13,6 +14,7 @@ import java.util.List;
 
 @RestController
 @CrossOrigin
+@PreAuthorize("isAuthenticated()")
 @RequestMapping("/api/list")
 public class ShoppingListController {
 
