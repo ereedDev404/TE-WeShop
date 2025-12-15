@@ -24,15 +24,22 @@ public class JdbcItemDao implements ItemDao {
     }
 
     @Override
+    public void toggleItemChecked(int listId, int itemId) {
+        String sql = "UPDATE list_item SET checked = NOT checked WHERE list_id = ? AND item_id = ?";
+        jdbcTemplate.update(sql, listId, itemId);
+    }
+
+    @Override
     public List<Item> getItemsByListId(int id) {
         List<Item> items = new ArrayList<>();
-        String sql = "SELECT item_id, item_name, quantity, added_by, added_at FROM list_item WHERE list_id = ? ORDER BY item_id";
+        String sql = "SELECT item_id, item_name, quantity, checked, added_by, added_at FROM list_item WHERE list_id = ? ORDER BY item_id";
         SqlRowSet results = jdbcTemplate.queryForRowSet(sql, id);
         while(results.next()) {
             Item item = new Item();
             item.setItemId(results.getInt("item_id"));
             item.setItemName(results.getString("item_name"));
             item.setQuantity(results.getInt("quantity"));
+            item.setChecked(results.getBoolean("checked"));
             item.setAddedBy(results.getInt("added_by"));
             item.setAddedAt(results.getTimestamp("added_at").toLocalDateTime());
             items.add(item);
@@ -58,7 +65,9 @@ public class JdbcItemDao implements ItemDao {
         String sql = "DELETE FROM list_item WHERE list_id = ?";
         jdbcTemplate.update(sql,listId);
 
-        String unclaimSql = "UPDATE shopping_list SET claimed_by = NULL WHERE id = ?";
+        String unclaimSql = "UPDATE shopping_list SET claimed_by = NULL WHERE list_id = ?";
         jdbcTemplate.update(unclaimSql, listId);
     }
+
+
 }
