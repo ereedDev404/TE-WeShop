@@ -10,7 +10,7 @@ public interface ShoppingListDao {
 
     ShoppingList createShoppingList(NewShoppingListDto newShoppingList, int userId);
 
-    boolean claimList(int listId, int userId);
+    boolean claimList(int listId, String username);
 
     void unclaimList(int listId);
 

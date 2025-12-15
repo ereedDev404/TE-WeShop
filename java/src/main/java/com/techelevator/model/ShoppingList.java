@@ -10,7 +10,7 @@ public class ShoppingList {
     private String retailer;
     private int createdBy;
     private String createdAt;
-    private int claimedBy;
+    private String claimedBy;
     private String claimedAt;
 
     public int getListId() {
@@ -53,11 +53,11 @@ public class ShoppingList {
         this.createdAt = createdAt;
     }
 
-    public int getClaimedBy() {
+    public String getClaimedBy() {
         return claimedBy;
     }
 
-    public void setClaimedBy(int claimedBy) {
+    public void setClaimedBy(String claimedBy) {
         this.claimedBy = claimedBy;
     }
 

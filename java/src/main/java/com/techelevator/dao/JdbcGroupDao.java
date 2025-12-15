@@ -127,6 +127,11 @@ public class JdbcGroupDao implements GroupDao{
         return numberOfRows;
     }
 
+    @Override
+    public void removeGroupMember(int groupId, int userId) {
+        //TODO: add functionality
+    }
+
     private Group mapRowToGroup(SqlRowSet rs) {
         Group group = new Group();
         group.setGroupId(rs.getInt("group_id"));
