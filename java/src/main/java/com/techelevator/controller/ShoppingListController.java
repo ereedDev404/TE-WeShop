@@ -39,8 +39,14 @@ public class ShoppingListController {
 
     @RequestMapping(path = "/{listId}/claim", method = RequestMethod.PUT)
     public boolean claim(@PathVariable int listId, Principal principal) {
-        User currentUser = userDao.getUserByUsername(principal.getName());
-        return shoppingListDao.claimList(listId, currentUser.getId());
+        int userId;
+        if(principal != null) {
+            User currentUser = userDao.getUserByUsername(principal.getName());
+            userId = currentUser.getId();
+        } else {
+            userId = 1;
+        }
+        return shoppingListDao.claimList(listId, userId);
     }
 
     @RequestMapping(path = "/{listId}/unclaim", method = RequestMethod.PUT)

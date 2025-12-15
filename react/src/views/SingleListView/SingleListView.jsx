@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
 import styles from "./SingleListView.module.css";
+import axios from "axios";
 
 export default function SingleListView() {
     const { listId } = useParams();
@@ -12,16 +13,15 @@ export default function SingleListView() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
+    const [newItemName, setNewItemName] = useState("");
+    const [newItemQuantity, setNewItemQuantity] =  useState(1);
+
 
       async function fetchList() {
             try {
                 setLoading(true);
-                const response = await fetch(`http://localhost:9000/api/list/${listId}`)
-                if (!response.ok)
-                    throw new Error("Failed to retrieve list");
-                const data = await response.json();
-                setList(data);
-
+                const response = await axios.get(`http://localhost:9000/api/list/${listId}`);
+                setList(response.data);
             } catch (err) {
                 console.error("Failed to retrieve list:", err);
                 setError("Could not load list");
@@ -35,17 +35,37 @@ export default function SingleListView() {
         fetchList();
     }, [listId]);
 
+    async function handleToggleItem(itemId) {
+        try{
+            await axios.put(`http://localhost:9000/api/list/${listId}/items/${itemId}/toggle`);
+            fetchList();
+        } catch (err) {
+            console.error("Error toggling item:", err);
+        }
+    }
+    async function handleAddItem(e) {
+        e.preventDefault();
+        if(!newItemName.trim()) return;
+        try{
+            await axios.post(`http://localhost:9000/api/list/${listId}/items`,{
+                    itemName: newItemName,
+                    quantity: Number(newItemQuantity),
+                });
+            setNewItemName("");
+            setNewItemQuantity(1);
+            fetchList();
+        } catch (err){
+            console.error("Error adding item:", err);
+        }
+    }
+
 
     async function handleClaim() {
       //  if (!currentUser) return; // Safety check
 
         try {
-            const response = await fetch(`http://localhost:9000/api/list/${listId}/claim`, {
-                method: "PUT",
-            });
-
-            if (!response.ok) throw new Error("Claim failed");
-            fetchList();
+            await axios.put(`http://localhost:9000/api/list/${listId}/claim`);
+            fetchList(); 
         } catch (err) {
             console.error("Failed to claim list", err);
         }
@@ -53,13 +73,7 @@ export default function SingleListView() {
 
     async function handleUnclaim() {
         try {
-            const response = await fetch(`http://localhost:9000/api/list/${listId}/unclaim`, {
-                method: "PUT"
-            });
-
-            if (!response.ok) throw new Error("Unclaim failed");
-       //     const updatedList = await response.json();
-       //     setList(updatedList);
+            await axios.put(`http://localhost:9000/api/list/${listId}/unclaim`);
             fetchList();
         } catch (err) {
             console.error("Failed to unclaim list:", err);
@@ -70,7 +84,7 @@ export default function SingleListView() {
     if (error) return <p>{error}</p>;
     if (!list) return <p>List not found</p>;
 
-    const isClaimed = list.claimedBy && list.claimedBy !== 0;
+    const isClaimed = list.claimedBy !== null && list.claimedBy !== 0;
     const isClaimedByMe = currentUser && list.claimedBy === currentUser.id;
 
     return (
@@ -111,11 +125,37 @@ export default function SingleListView() {
             </div>
             {/* Items */}
             <h3>Items</h3>
+            <form onSubmit={handleAddItem}>
+             <input
+                 type="text"
+                 placeholder="Item name"
+                 value={newItemName}
+                 onChange={(e) => setNewItemName(e.target.value)}
+                />
+
+             <input
+                type="number"
+                min="1"
+                value={newItemQuantity}
+                onChange={(e) => setNewItemQuantity(e.target.value)}
+             />
+
+            <button type="submit">Add Item</button>
+            </form>
             <ul>
                 {Array.isArray(list.items) &&
                 list.items.map(item => (
                     <li key={item.itemId}>
+                        <span
+                        onClick={() => handleToggleItem(item.itemId)}
+                        className={
+                            item.checked
+                            ? styles.checkedItem
+                            : styles.uncheckedItem
+                        }
+                        >
                         {item.itemName} - {item.quantity}
+                        </span>
                     </li>
                 ))
                 }

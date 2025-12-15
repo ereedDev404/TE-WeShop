@@ -33,6 +33,11 @@ public class ItemController {
         itemDao.addItem(listId, item);
     }
 
+    @PutMapping("/{listId}/items/{itemId}/toggle")
+    public void toggleItemChecked(@PathVariable int listId, @PathVariable int itemId) {
+        itemDao.toggleItemChecked(listId, itemId);
+    }
+
     @PutMapping("/{listId}/items/{itemId}")
     public void updateItem(@PathVariable int listId, @PathVariable int itemId, @RequestBody Item updatedItem, Principal principal){
 
