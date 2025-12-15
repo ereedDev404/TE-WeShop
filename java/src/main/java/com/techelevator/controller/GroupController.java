@@ -15,6 +15,7 @@ import java.util.List;
 
 @RestController
 @CrossOrigin
+@PreAuthorize("isAuthenticated()")
 @RequestMapping("/api/group")
 public class GroupController {
     private GroupDao groupDao;
@@ -32,7 +33,6 @@ public class GroupController {
         return groupDao.getGroupById(id);
     }
 
-    @PreAuthorize("isAuthenticated()")
     @RequestMapping(method = RequestMethod.POST)
     public Group createGroup(@RequestBody NewGroupDto newGroupDto, Principal principal) {
         User currentUser = userDao.getUserByUsername(principal.getName());
