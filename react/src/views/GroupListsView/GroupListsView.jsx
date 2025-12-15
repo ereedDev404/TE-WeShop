@@ -135,7 +135,7 @@ export default function GroupListsView() {
                                 }`}
                             >
                                 {list.claimedBy
-                                    ? `Claimed by ${list.claimedByUsername || "User #" + list.claimedBy}`
+                                    ? `Claimed by ${list.claimedBy}`
                                     : "Available"}
                             </span>
                         </li>

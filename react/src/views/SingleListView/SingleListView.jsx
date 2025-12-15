@@ -85,7 +85,7 @@ export default function SingleListView() {
     if (!list) return <p>List not found</p>;
 
     const isClaimed = list.claimedBy !== null && list.claimedBy !== 0;
-    const isClaimedByMe = currentUser && list.claimedBy === currentUser.id;
+    const isClaimedByMe = currentUser && list.claimedBy === currentUser.username;
 
     return (
         <div>
@@ -97,7 +97,7 @@ export default function SingleListView() {
                         }`}
                 >
                     {isClaimed
-                        ? `Claimed by ${list.claimedByUsername || "User #" + list.claimedBy}`
+                        ? `Claimed by ${list.claimedBy}`
                         : "Available"}
                 </span>
             </h2>
@@ -112,7 +112,7 @@ export default function SingleListView() {
 
                 {isClaimed && !isClaimedByMe && (
                     <p>
-                        This list is claimed by <strong>User #{list.claimedBy}</strong> {/* . ?*/}
+                        This list is claimed by <strong>{list.claimedBy}</strong> {/* . ?*/}
                     </p>
                 )}
 
