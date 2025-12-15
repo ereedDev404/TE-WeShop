@@ -27,6 +27,25 @@ export default function JoinGroupView() {
       return;
     }
 
+    const joinResp = await fetch("http://localhost:9000/api/group/join", {
+      method: "POST",
+      body: JSON.stringify({ inviteCode: inviteCode }),
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      }
+    });
+    if(!joinResp.ok && joinResp.status == 404) {
+      setMessage("Group not found. Please try a different invite code.");
+      return;
+    }
+    else if (!joinResp.ok){
+      setMessage("Error joining group.")
+      return;
+    }
+    const group = await joinResp.json();
+    navigate(`/groups/${group.groupId}/lists`)
+
   };
 
   return (
