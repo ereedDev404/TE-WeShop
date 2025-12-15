@@ -16,3 +16,13 @@
     background-color: whitesmoke;
     color: green;
 }
+
+.uncheckedItem {
+  cursor: pointer;
+}
+
+.checkedItem {
+  cursor: pointer;
+  text-decoration: line-through;
+  opacity: 0.6;
+}

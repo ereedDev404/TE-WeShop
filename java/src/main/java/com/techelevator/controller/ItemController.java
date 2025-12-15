@@ -24,10 +24,16 @@ public class ItemController {
     }
 
     @PostMapping("/{listId}/items")
-    public void addItemToList(@PathVariable int listId, @RequestBody Item item, Authentication authentication){
-        String username = authentication.getName();
-        int userId = userDao.getUserByUsername(username).getId();
-        item.setAddedBy(userId);
+    public void addItemToList(@PathVariable int listId, @RequestBody Item item, Principal principal){
+        if(principal != null) {
+            String username = principal.getName();
+            int userId = userDao.getUserByUsername(username).getId();
+            item.setAddedBy(userId);
+
+
+        } else {
+           item.setAddedBy(1);
+        }
         itemDao.addItem(listId, item);
     }
 
@@ -42,6 +48,11 @@ public class ItemController {
         updatedItem.setLastModifiedAt(LocalDateTime.now());
 
         itemDao.updateItem(listId, itemId, updatedItem);
+    }
+
+    @PutMapping("/{listId}/items/{itemId}/toggle")
+    public void toggleItemChecked(@PathVariable int listId, @PathVariable int itemId) {
+        itemDao.toggleItemChecked(listId, itemId);
     }
 
 
