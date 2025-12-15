@@ -8,7 +8,52 @@ export default function GroupListsView() {
     const [shoppingLists, setShoppingLists] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [message, setMessage] = useState("");
+    const [listName, setListName] = useState("");
 
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        const user = JSON.parse(localStorage.getItem("user"));
+        const userId = user?.id;
+
+        if (!userId) {
+            setMessage("Log in to create list");
+            return;
+        }
+
+        const token = localStorage.getItem("token");
+        if (!token) {
+            setMessage("Log in to create list");
+            return;
+        }
+
+        const listData = { groupId:groupId, listName:listName };
+
+        try {
+            const response = await fetch("http://localhost:9000/api/list", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(listData),
+            });
+
+            if (response.ok) {
+                setMessage("List created successfully!");
+
+                //clear form
+                setListName("");
+                window.location.reload(false);
+            } else {
+                setMessage("Failed to create list. Please try again.");
+            }
+        } catch (error) {
+            console.error("Error creating list:", error);
+            setMessage("Error connecting to server.");
+        }
+    };
 
     useEffect(() => {
         async function fetchGroupList() {
@@ -51,6 +96,20 @@ export default function GroupListsView() {
     return (
         <div className={styles.container}>
             <h2>Shopping Lists</h2>
+            <h3>Create a new shopping list</h3>
+            <br />
+            <form onSubmit={handleSubmit}>
+                <label>List Name:</label>
+                <input
+                    type="text"
+                    value={listName}
+                    onChange={(e) => setListName(e.target.value)}
+                    required
+                />
+                <br />
+                <button type="submit">Create</button>
+            </form>
+
             {/* Empty UI State */}
             {shoppingLists.length === 0 ? (
                 <div className={styles.emptyState}>
@@ -61,8 +120,8 @@ export default function GroupListsView() {
 
                 <ul className={styles.listWrapper}>
                     {shoppingLists.map(list => (
-                        <li key={list.id} style={{ marginBottom: "10px" }}>
-                            <Link to={`/list/${list.id}`}>
+                        <li key={list.listId} style={{ marginBottom: "10px" }}>
+                            <Link to={`/list/${list.listId}`}>
                                 <strong>{list.listName}</strong>
                             </Link>
 
