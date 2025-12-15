@@ -12,6 +12,7 @@ import SingleListView from './views/SingleListView/SingleListView';
 import CreateGroupView from './views/CreateGroupView/CreateGroupView';
 import JoinGroupView from './views/JoinGroupView/JoinGroupView';
 import { AuthProvider } from './context/AuthContext';
+import LeaveGroupView from './views/LeaveGroupView/LeaveGroupView';
 
 export default function App() {
 
@@ -29,9 +30,8 @@ export default function App() {
             <Route path="/users/:userId/groups" element={<UserGroupsView />} /> {/*shows a user their groups*/}
             <Route path="/groups/:groupId/lists" element={<GroupListsView />} /> {/*shows the lists of a specific group*/}
             <Route path="/list/:listId" element={<SingleListView />} />
-            <Route
-              path="/userProfile"
-              element={
+            <Route path="/groups/leave/:intviteCode" element={<LeaveGroupView />} />
+            <Route path="/userProfile" element={
                 <ProtectedRoute>
                   <UserProfileView />
                 </ProtectedRoute>

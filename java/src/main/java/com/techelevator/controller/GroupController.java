@@ -43,7 +43,7 @@ public class GroupController {
         return shoppingListDao.getLists(id);
     }
 
-    @RequestMapping(path= "/join", method = RequestMethod.POST)
+    @RequestMapping(path = "/join", method = RequestMethod.POST)
     public Group joinGroup(@RequestBody JoinRemoveGroupDto joinGroupDto, Principal principal) {
         User currentUser = userDao.getUserByUsername(principal.getName());
         Group group = groupDao.getGroupByInvitationCode(joinGroupDto.getInviteCode());
@@ -56,5 +56,19 @@ public class GroupController {
         return group;
 
     }
+
+    @RequestMapping(path = "/leave", method = RequestMethod.DELETE)
+    public Group leaveGroup(@RequestBody JoinRemoveGroupDto leaveGroupDto, Principal principal) {
+        User currentUser = userDao.getUserByUsername(principal.getName());
+        Group group = groupDao.getGroupByInvitationCode(leaveGroupDto.getInviteCode());
+
+        if(group == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Group not found");
+        }
+        //Remove user from the group
+        groupDao.removeGroupMember(group.getGroupId(), currentUser.getId());
+        return group;
+    }
+
 
 }
