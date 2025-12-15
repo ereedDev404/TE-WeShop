@@ -43,7 +43,7 @@ export default function CreateGroupView() {
         setMessage("Group created successfully!");
 
         //redirect to homepage
-        setTimeout(() => navigate("/"), 1000);
+        setTimeout(() => navigate("/users/${user.id}/groups"), 1000);
 
         //clear form
         setName("");
