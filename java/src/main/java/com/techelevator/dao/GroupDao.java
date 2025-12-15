@@ -18,4 +18,6 @@ public interface GroupDao {
     List<Group> getGroupsByUserId(int userId);
 
     void createGroupMember(GroupMemberDto member);
+
+    void removeGroupMember(int groupId, int userId);
 }
