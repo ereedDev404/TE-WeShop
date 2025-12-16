@@ -21,6 +21,9 @@ public class JdbcItemDao implements ItemDao {
     public void addItem(int listId, Item item){
         String sql = "INSERT INTO list_item (list_id, item_name, quantity, added_by, added_at) VALUES (?, ?, ?, ?, NOW())";
         jdbcTemplate.update(sql, listId, item.getItemName(), item.getQuantity(), item.getAddedBy());
+
+        String listSql = "update shopping_list set unique_items = unique_items + 1 where list_id = ?;";
+        jdbcTemplate.update(listSql, listId);
     }
 
     @Override
@@ -50,6 +53,9 @@ public class JdbcItemDao implements ItemDao {
     public void deleteItem(int listId, int itemId){
         String sql = "DELETE FROM list_item WHERE list_id = ? AND item_id = ?";
         jdbcTemplate.update(sql, listId, itemId);
+
+        String listSql = "update shopping_list set unique_items = unique_items - 1 where list_id = ?;";
+        jdbcTemplate.update(listSql, listId);
     }
 
     @Override
@@ -65,7 +71,7 @@ public class JdbcItemDao implements ItemDao {
         String sql = "DELETE FROM list_item WHERE list_id = ?";
         jdbcTemplate.update(sql,listId);
 
-        String unclaimSql = "UPDATE shopping_list SET claimed_by = NULL WHERE list_id = ?";
+        String unclaimSql = "UPDATE shopping_list SET claimed_by = NULL, unique_items = 0 WHERE list_id = ?";
         jdbcTemplate.update(unclaimSql, listId);
     }
 
