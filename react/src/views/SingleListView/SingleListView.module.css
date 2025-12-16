@@ -9,7 +9,7 @@
 
 .claimed {
     background-color: whitesmoke;
-    color: red;
+    color: rgb(0, 154, 51);
 }
 
 .available {
@@ -25,4 +25,21 @@
   cursor: pointer;
   text-decoration: line-through;
   opacity: 0.6;
+}
+
+.clearSection {
+    margin-top: 1.5rem;
+}
+
+.clearButton {
+    background-color: #ff2c15;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.clearButton:hover {
+    background-color: #00d435;
 }
