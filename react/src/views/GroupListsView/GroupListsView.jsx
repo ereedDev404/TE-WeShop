@@ -130,6 +130,9 @@ export default function GroupListsView() {
                                 <strong>{list.listName}</strong>
                             </Link>
 
+                            <span className={styles.retailer}>
+                                {list.retailer ? `${list.retailer}` : ""}
+                            </span>
                             {/* Claim status colored cirlce*/}
                             <span className={`${styles.pill} ${list.claimedBy ? styles.claimed : styles.available
                                 }`}
@@ -137,6 +140,9 @@ export default function GroupListsView() {
                                 {list.claimedBy
                                     ? `Claimed by ${list.claimedBy}`
                                     : "Available"}
+                            </span>
+                            <span className={styles.items}>
+                                {list.uniqueItems} items
                             </span>
                         </li>
                     ))}
