@@ -71,12 +71,12 @@ public class JdbcShoppingListDao implements ShoppingListDao{
     }
 
     @Override
-    public boolean claimList(int listId, int userId) {
+    public boolean claimList(int listId, String username) {
         //function is a boolean to check whether list in already claimed, not yet implemented
         try {
             String sqlUpdate = "update shopping_list set claimed_by = ?, claimed_at = ? " +
                     "where list_id = ?;";
-            jdbcTemplate.update(sqlUpdate, userId, LocalDate.now(), listId);
+            jdbcTemplate.update(sqlUpdate, username, LocalDate.now(), listId);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         } catch (DataIntegrityViolationException e) {
@@ -107,7 +107,7 @@ public class JdbcShoppingListDao implements ShoppingListDao{
         shoppingList.setRetailer(rs.getString("retailer"));
         shoppingList.setCreatedBy(rs.getInt("created_by"));
         shoppingList.setCreatedAt(rs.getString("created_at"));
-        shoppingList.setClaimedBy(rs.getInt("claimed_by"));
+        shoppingList.setClaimedBy(rs.getString("claimed_by"));
         shoppingList.setCreatedAt(rs.getString("claimed_at"));
 
         return shoppingList;

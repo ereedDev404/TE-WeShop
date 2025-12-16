@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 import styles from "./UsersGroupsView.module.css";
 
 
@@ -121,7 +122,7 @@ export default function UserGroupsView() {
                                             style={{ marginLeft: "10px" }}
                                         >
                                             {list.claimedBy
-                                                ? 'Claimed by User #${list.claimedBy}'
+                                                ? `Claimed by ${list.claimedBy}`
                                                 : "Available"}
                                         </span>
                                         <span style={{ marginLeft: "8px" }}>
