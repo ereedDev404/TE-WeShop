@@ -46,27 +46,38 @@ export default function LoginView() {
 
   return (
     <div id="view-login">
-      <h2>Log in</h2>
 
-      <Notification notification={notification} clearNotification={() => setNotification(null)} />
+      <div className={styles.heroBackground}></div>
+      {/*Anything we want visible has to be inside loginContent*/}
+      <div className={styles.loginContent}>
 
-      <form onSubmit={handleSubmit}>
+        <h2 className={styles.title}>Log In</h2>
 
-        <div className="form-control">
-          <label htmlFor="username">Username:</label>
-          <input type="text" id="username" value={username} size="50" required autoFocus autoComplete="username"
-              onChange={(event) => setUsername(event.target.value)} />
+        <div className={styles.formArea}>
+          <Notification notification={notification} clearNotification={() => setNotification(null)} />
+
+          <form onSubmit={handleSubmit}>
+
+            <div className={`${styles.fieldRow} ${styles.usernameRow}`}>
+              <label htmlFor="username">Username:</label>
+              <input type="text" id="username" value={username}  required
+                onChange={(event) => setUsername(event.target.value)} />
+            </div>
+
+            <div className={`${styles.fieldRow} ${styles.passwordRow}`}>
+              <label htmlFor="password">Password:</label>
+              <input type="password" id="password" value={password} required
+                onChange={(event) => setPassword(event.target.value)} />
+            </div>
+            <div className={styles.buttonRow}></div>
+
+            <button type="submit" className={styles.formButton}>Sign in</button>
+
+            <Link to="/register">New? Register here!</Link>
+
+          </form>
         </div>
-
-        <div className="form-control">
-          <label htmlFor="password">Password:</label>
-          <input type="password" id="password" value={password} size="50" required
-              onChange={(event) => setPassword(event.target.value)} />
-        </div>
-
-        <button type="submit" className={`btn-primary ${styles.formButton}`}>Sign in</button>
-        <Link to="/register">New? Register here!</Link>
-      </form>
+      </div>
     </div>
   );
 }
