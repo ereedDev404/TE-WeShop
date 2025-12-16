@@ -88,44 +88,47 @@ export default function UserGroupsView() {
 
 
     return (
-        <div>
-            <h2>Users Groups And Lists</h2>
+        <div className={styles.heroBackground}>
+        <div className={styles.container}>
+            <h2 className={styles.title}>My Groups</h2>
 
-            <button onClick={goToJoinGroup}>
+            <button className={styles.joinButton} onClick={goToJoinGroup}>
                 Join Group
             </button>
 
             {groups.length === 0 ? (
-                <p>No groups found.</p>
+                <p className={styles.empty}>No groups found.</p>
             ) : (
 
                 groups.map(group => (
-                    <div key={group.groupId}>
+                    <div key={group.groupId} className={styles.groupCard}>
                         <button className={styles.button} onClick={() => goToGroupLists(group.groupId)}>
                             {group.groupName}
                         </button>
 
 
                         {group.lists.length === 0 ? (
-                            <p>No lists yet</p>
+                            <p className={styles.empty}>No lists</p>
                         ) : (
-                            <ul>
+                            <ul className={styles.list}>
                                 {group.lists.map(list => (
-                                    <li key={list.listId}>
+                                    <li key={list.listId} className={styles.listItem}>
                                         <Link to={`/groups/${group.groupId}/lists`}>
                                             {list.name}
                                         </Link>
 
                                         {/* Claim status colored cirlce*/}
                                         <span
-                                            className={list.claimedBy ? "status-claimed" : "status-open"}
-                                            style={{ marginLeft: "10px" }}
-                                        >
+                                        className={
+                                            list.claimedBy
+                                                ? styles.claimed
+                                                : styles.open
+                                        }>
                                             {list.claimedBy
                                                 ? `Claimed by ${list.claimedBy}`
                                                 : "Available"}
                                         </span>
-                                        <span style={{ marginLeft: "8px" }}>
+                                        <span className={styles.items}>
                                             {list.items} items
                                         </span>
                                     </li>
@@ -135,6 +138,7 @@ export default function UserGroupsView() {
                     </div>
                 ))
             )}
+        </div>
         </div>
     );
 }
