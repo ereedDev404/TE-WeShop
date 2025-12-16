@@ -1,4 +1,83 @@
+
 .form-button {
     margin-left: 165px;
-    margin-right: 15px;
+    margin-right: 100px;
+}
+/*Log In title*/
+.loginContent {
+    position: relative;
+    z-index: 2;
+    margin-left: 120px;
+}
+
+.title {
+    font-family: 'Permanent Marker', cursive;
+    color: var(--green-medium);
+    font-size: 5rem;
+    margin-top: -10px;
+    margin-bottom: 100px;
+}
+
+.formArea {
+    margin-top: 150px;
+}
+
+
+.formButton {
+    width: auto;
+    background-color: var(--blue-medium);
+    color: rgb(60, 60, 60);
+    padding: 0.8rem 2rem;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    font-family: 'Permanent Marker', cursive;
+    cursor: pointer;
+    align-content: center;
+
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2 ease, background-color 0.2 ease;
+}
+
+.formButton:hover {
+    transform: translateY(-2px);
+    color: var(--green-medium);
+}
+
+
+
+/* background effect */
+.heroBackground {
+    background-color: var(--white);
+    padding: 0rem  1.5rem;
+    position: fixed;
+    top: 0;
+
+    width: 100vw;
+    min-height: 100vh;
+    z-index: 1;
+
+    background-color: var(--white);
+
+    background-image: linear-gradient(var(--white) 130px, transparent 0), /* top white space */
+        
+        repeating-linear-gradient(to bottom,
+            var(--white) 0px,
+            var(--white) 24px,
+            var(--blue-medium) 24px,
+            var(--blue-medium) 26px);
+    background-repeat: no-repeat, repeat-y;
+    background-size: 100% auto, 100%auto;
+}
+
+.heroBackground::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 60px;
+    width: 2px;
+    height: 100%;
+    background-color: rgba(255, 0, 0, 0.3);
+
 }
