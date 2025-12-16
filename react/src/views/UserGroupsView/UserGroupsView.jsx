@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
 import styles from "./UsersGroupsView.module.css";
 
@@ -113,10 +113,13 @@ export default function UserGroupsView() {
                             <ul className={styles.list}>
                                 {group.lists.map(list => (
                                     <li key={list.listId} className={styles.listItem}>
-                                        <Link to={`/groups/${group.groupId}/lists`}>
-                                            {list.name}
-                                        </Link>
+                                        <NavLink to={`/list/${list.listId}`}>
+                                            {list.listName}
+                                        </NavLink>
 
+                                        <span className={styles.retailer}>
+                                            {list.retailer ? `${list.retailer}` : ""}
+                                        </span>
                                         {/* Claim status colored cirlce*/}
                                         <span
                                         className={
@@ -129,7 +132,7 @@ export default function UserGroupsView() {
                                                 : "Available"}
                                         </span>
                                         <span className={styles.items}>
-                                            {list.items} items
+                                            {list.uniqueItems} items
                                         </span>
                                     </li>
                                 ))}

@@ -8,6 +8,7 @@ public class ShoppingList {
     private int groupId;
     private String listName;
     private String retailer;
+    private int uniqueItems;
     private int createdBy;
     private String createdAt;
     private String claimedBy;
@@ -83,5 +84,13 @@ public class ShoppingList {
 
     public void setListName(String listName) {
         this.listName = listName;
+    }
+
+    public int getUniqueItems() {
+        return uniqueItems;
+    }
+
+    public void setUniqueItems(int uniqueItems) {
+        this.uniqueItems = uniqueItems;
     }
 }

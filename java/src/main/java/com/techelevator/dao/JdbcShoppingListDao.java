@@ -99,12 +99,26 @@ public class JdbcShoppingListDao implements ShoppingListDao{
         }
     }
 
+    @Override
+    public void updateRetailer(int listId, String retailer) {
+        try {
+            String sqlUpdate = "update shopping_list set retailer = ? " +
+                    "where list_id = ?;";
+            jdbcTemplate.update(sqlUpdate, retailer, listId);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("Data integrity violation", e);
+        }
+    }
+
     private ShoppingList mapRowToShoppingList(SqlRowSet rs) {
         ShoppingList shoppingList = new ShoppingList();
         shoppingList.setListId(rs.getInt("list_id"));
         shoppingList.setGroupId(rs.getInt("group_id"));
         shoppingList.setListName(rs.getString("list_name"));
         shoppingList.setRetailer(rs.getString("retailer"));
+        shoppingList.setUniqueItems(rs.getInt("unique_items"));
         shoppingList.setCreatedBy(rs.getInt("created_by"));
         shoppingList.setCreatedAt(rs.getString("created_at"));
         shoppingList.setClaimedBy(rs.getString("claimed_by"));

@@ -52,4 +52,9 @@ public class ShoppingListController {
     public void unclaim(@PathVariable int listId) {
         shoppingListDao.unclaimList(listId);
     }
+
+    @PutMapping(path = "/{listId}/retailer/{retailer}")
+    public void updateRetailer(@PathVariable int listId, @PathVariable String retailer) {
+        shoppingListDao.updateRetailer(listId, retailer);
+    }
 }
