@@ -30,11 +30,11 @@ CREATE TABLE shopping_list (
     retailer VARCHAR(100),
     created_by INT NOT NULL,
     created_at TIMESTAMP DEFAULT NOW(),
-    claimed_by INT,
+    claimed_by VARCHAR,
     claimed_at TIMESTAMP,
     CONSTRAINT fk_list_group FOREIGN KEY (group_id) REFERENCES group_table(group_id) ON DELETE CASCADE,
     CONSTRAINT fk_list_created_by FOREIGN KEY (created_by) REFERENCES users(user_id),
-    CONSTRAINT fk_list_claimed_by FOREIGN KEY (claimed_by) REFERENCES users(user_id)
+    CONSTRAINT fk_list_claimed_by FOREIGN KEY (claimed_by) REFERENCES users(username)
 );
 
 CREATE TABLE list_item (

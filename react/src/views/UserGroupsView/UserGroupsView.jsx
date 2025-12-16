@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 import styles from "./UsersGroupsView.module.css";
 
 
@@ -11,16 +12,20 @@ export default function UserGroupsView() {
     const [error, setError] = useState(null);
 
     const navigate = useNavigate();
-    
-        const goToGroupLists = (groupId) => {
-            navigate(`/groups/${groupId}/lists`);
-        };
+
+    const goToGroupLists = (groupId) => {
+        navigate(`/groups/${groupId}/lists`);
+    };
 
 
-      const goToJoinGroup = () => {
+    const goToJoinGroup = () => {
         navigate("/group/join");
-      };
-    
+    };
+
+    const goToLeaveGroup = (inviteCode) => {
+        navigate(`/groups/leave/${inviteCode}`);
+    }
+
 
     useEffect(() => {
         async function fetchGroupsAndLists() {
@@ -48,7 +53,14 @@ export default function UserGroupsView() {
                 //Fetch lists for each group
                 const groupsWithLists = await Promise.all(
                     groupsData.map(async (group) => {
-                        const listsRes = await fetch(`http://localhost:9000/api/group/${group.groupId}/lists`);
+                        const listsRes = await fetch(`http://localhost:9000/api/group/${group.groupId}/lists`, {
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": `Bearer ${token}`
+                            },
+                        }
+
+                        );
                         if (!listsRes.ok) throw new Error(`Failed to retrieve lists for group ${group.id}`);
 
                         const listsData = await listsRes.json();
@@ -100,7 +112,7 @@ export default function UserGroupsView() {
                         ) : (
                             <ul className={styles.list}>
                                 {group.lists.map(list => (
-                                    <li key={list.id} className={styles.listItem}>
+                                    <li key={list.listId} className={styles.listItem}>
                                         <Link to={`/groups/${group.groupId}/lists`}>
                                             {list.name}
                                         </Link>
@@ -113,7 +125,7 @@ export default function UserGroupsView() {
                                                 : styles.open
                                         }>
                                             {list.claimedBy
-                                                ? 'Claimed by User #${list.claimedBy}'
+                                                ? `Claimed by ${list.claimedBy}`
                                                 : "Available"}
                                         </span>
                                         <span className={styles.items}>

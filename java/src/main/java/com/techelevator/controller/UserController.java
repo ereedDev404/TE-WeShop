@@ -95,4 +95,15 @@ public class UserController {
         return output;
     }
 
+    @GetMapping(path = "/name/{id}")
+    public String getUsernameById(@PathVariable int id) {
+        String output;
+        try {
+            output = userDao.getUsernameById(id);
+        }
+        catch (DaoException e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+        }
+        return output;
+    }
 }

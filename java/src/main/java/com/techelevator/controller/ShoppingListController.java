@@ -6,6 +6,7 @@ import com.techelevator.model.Item;
 import com.techelevator.model.NewShoppingListDto;
 import com.techelevator.model.ShoppingList;
 import com.techelevator.model.User;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -13,6 +14,7 @@ import java.util.List;
 
 @RestController
 @CrossOrigin
+@PreAuthorize("isAuthenticated()")
 @RequestMapping("/api/list")
 public class ShoppingListController {
 
@@ -37,8 +39,13 @@ public class ShoppingListController {
 
     @RequestMapping(path = "/{listId}/claim", method = RequestMethod.PUT)
     public boolean claim(@PathVariable int listId, Principal principal) {
-        User currentUser = userDao.getUserByUsername(principal.getName());
-        return shoppingListDao.claimList(listId, currentUser.getId());
+        String username;
+        if(principal != null) {
+            username = principal.getName();
+        } else {
+            username = "";
+        }
+        return shoppingListDao.claimList(listId, username);
     }
 
     @RequestMapping(path = "/{listId}/unclaim", method = RequestMethod.PUT)

@@ -14,17 +14,18 @@
 /*the main title*/
 .title {
     font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size: 5rem;
+    font-size: 10rem;
     font-weight: 700;
     color: var(--green-medium);
     margin-bottom: 1rem;
+    margin-top: 0rem;
 }
 
 .subtitle {
     font-family:Verdana, Geneva, Tahoma, sans-serif;
     font-size: 1.3rem;
     color: var(--text-light);
-    margin-bottom: 0.7rem;
+    margin-bottom: 3rem;
     margin-top: 0.7rem;
 }
 
@@ -48,12 +49,12 @@
 .heroPanel {
     position: absolute;
     top: 0;
-    left: 225px; /* how close to red line? */
-    width: 500px;
+    left: 220px; /* how close to red line? */
+    width: 680px;
     min-height: 100%;
     background-color: rgba(107, 123, 139, 0.2);
     border-radius: 12px;
-    padding: 3rem 2rem;
+    padding: 2rem 2rem;
     z-index: 0;
 }
 
@@ -64,7 +65,7 @@
     position: relative;
     min-height: 100vh;
 
-    background-image: linear-gradient(var(--white) 60px, transparent 0), /* top white space */
+    background-image: linear-gradient(var(--white) 130px, transparent 0), /* top white space */
         
         repeating-linear-gradient(to bottom,
             var(--white) 0px,
