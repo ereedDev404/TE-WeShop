@@ -105,6 +105,7 @@ public class JdbcShoppingListDao implements ShoppingListDao{
         shoppingList.setGroupId(rs.getInt("group_id"));
         shoppingList.setListName(rs.getString("list_name"));
         shoppingList.setRetailer(rs.getString("retailer"));
+        shoppingList.setUniqueItems(rs.getInt("unique_items"));
         shoppingList.setCreatedBy(rs.getInt("created_by"));
         shoppingList.setCreatedAt(rs.getString("created_at"));
         shoppingList.setClaimedBy(rs.getString("claimed_by"));

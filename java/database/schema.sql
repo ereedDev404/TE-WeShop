@@ -28,6 +28,7 @@ CREATE TABLE shopping_list (
     group_id INT NOT NULL,
     list_name VARCHAR(100) NOT NULL,
     retailer VARCHAR(100),
+    unique_items INT DEFAULT 0,
     created_by INT NOT NULL,
     created_at TIMESTAMP DEFAULT NOW(),
     claimed_by VARCHAR,
