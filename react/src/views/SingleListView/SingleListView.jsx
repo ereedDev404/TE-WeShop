@@ -59,6 +59,19 @@ export default function SingleListView() {
         }
     }
 
+    async function handleClearList() {
+        const confirmClear = window.confirm(
+            "This will remove all items and unclaim the list. Continue?"
+        );
+        if(!confirmClear) return;
+        try{
+            await axios.delete(`http://localhost:9000/api/list/${listId}/items`);
+            fetchList();
+        } catch (err){
+            console.error("Failed to clear list:", err);
+        }
+    }
+
 
     async function handleClaim() {
         //  if (!currentUser) return; // Safety check
@@ -160,6 +173,16 @@ export default function SingleListView() {
                 ))
                 }
             </ul>
+            {isClaimedByMe && (
+                <div className={styles.clearSection}>
+                    <button
+                        className={styles.clearButton}
+                        onClick={handleClearList}
+                        >
+                            Clear List
+                        </button>
+                </div>
+            )}
         </div>
     );
 }
