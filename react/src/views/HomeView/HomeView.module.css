@@ -39,6 +39,7 @@
     font-size: 1.1rem;
     border: none;
     transition: transform 0.2s ease;
+    margin: 15px;
 }
 
 .button:hover {
