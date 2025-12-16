@@ -16,6 +16,8 @@ export default function SingleListView() {
     const [newItemName, setNewItemName] = useState("");
     const [newItemQuantity, setNewItemQuantity] =  useState(1);
 
+    const [retailer, setRetailer] = useState("");
+
 
       async function fetchList() {
             try {
@@ -59,6 +61,18 @@ export default function SingleListView() {
         }
     }
 
+    async function handleRetailer(e) {
+        e.preventDefault();
+        if(!retailer.trim()) return;
+        try{
+            await axios.put(`http://localhost:9000/api/list/${listId}/retailer/${retailer}`);
+            setRetailer("");
+            fetchList();
+        } catch (err){
+            console.error("Error adding retailer:", err);
+        }
+    }
+
     async function handleClearList() {
         const confirmClear = window.confirm(
             "This will remove all items and unclaim the list. Continue?"
@@ -71,7 +85,6 @@ export default function SingleListView() {
             console.error("Failed to clear list:", err);
         }
     }
-
 
     async function handleClaim() {
         //  if (!currentUser) return; // Safety check
@@ -136,6 +149,18 @@ export default function SingleListView() {
                     </>
                 )}
             </div>
+            {/* Retailer */}
+            <h3>Retailer: {list.retailer ? list.retailer : 'None'}</h3>
+            <form onSubmit={handleRetailer}>
+                <input
+                    type = "text"
+                    placeholder="Retailer"
+                    value={retailer}
+                    onChange={(e) => setRetailer(e.target.value)}
+                    required
+                />
+                <button type="submit">Set Retailer</button>
+            </form>
             {/* Items */}
             <h3>Items</h3>
             <form onSubmit={handleAddItem}>

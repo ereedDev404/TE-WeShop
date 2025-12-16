@@ -117,6 +117,9 @@ export default function UserGroupsView() {
                                             {list.listName}
                                         </NavLink>
 
+                                        <span className={styles.retailer}>
+                                            {list.retailer ? `${list.retailer}` : ""}
+                                        </span>
                                         {/* Claim status colored cirlce*/}
                                         <span
                                         className={

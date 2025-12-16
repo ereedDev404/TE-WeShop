@@ -15,4 +15,6 @@ public interface ShoppingListDao {
     void unclaimList(int listId);
 
     List<ShoppingList> getLists(int groupId);
+
+    void updateRetailer(int listId, String retailer);
 }
