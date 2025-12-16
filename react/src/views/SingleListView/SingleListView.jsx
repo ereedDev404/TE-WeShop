@@ -151,7 +151,8 @@ export default function SingleListView() {
             </div>
             {/* Retailer */}
             <h3>Retailer: {list.retailer ? list.retailer : 'None'}</h3>
-            <form onSubmit={handleRetailer}>
+            {!isClaimed && (
+                <form onSubmit={handleRetailer}>
                 <input
                     type = "text"
                     placeholder="Retailer"
@@ -160,7 +161,9 @@ export default function SingleListView() {
                     required
                 />
                 <button type="submit">Set Retailer</button>
-            </form>
+                </form>
+            )}
+            
             {/* Items */}
             <h3>Items</h3>
             <form onSubmit={handleAddItem}>
