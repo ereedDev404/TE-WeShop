@@ -1,29 +1,46 @@
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 
 export default function LeaveGroupView() {
+    const [message, setMessage] = useState("");
     const navigate = useNavigate();
-    const { inviteCode } = useParams();
+    const { groupId } = useParams();
+    const parsedGroupId = parseInt(groupId, 10);
 
 
     const handleLeaveGroup = async () => {
-        try {
-            const token = localStorage.getItem("token");
+        const user = JSON.parse(localStorage.getItem("user"));
+        const userId = user?.id;
 
+        if (!userId) {
+            setMessage("Log in to leave group");
+            return;
+        }
+
+        const token = localStorage.getItem("token");
+        if (!token) {
+            setMessage("Log in to leave group");
+            return;
+        }
+
+        const leaveData = {groupId:parsedGroupId, userId:userId};
+
+        try {
             const response = await fetch("http://localhost:9000/api/group/leave", {
             method: "DELETE",
             headers: {
                 "Content-Type": "application/json",
                 "Authorization": `Bearer ${token}`
             },
-            body: JSON.stringify({inviteCode})
-        }
-       );
-
+            body: JSON.stringify(leaveData),
+        });
+            if (response.ok) {
+                navigate("/users/${user.id}/groups", 1000);
+            }
             if (!response.ok) {
                 throw new Error ("Failed to leave group");
             }
-            navigate("/users/group"); //go back to user's groups page
         } catch(error) {
             console.error(error);
             alert("Could not leave group");
@@ -34,6 +51,10 @@ export default function LeaveGroupView() {
         <div>
             <h2>Leave Group</h2>
             <p>Are you sure you want to leave this group?</p>
+
+            <br/>
+
+            <button onClick={handleLeaveGroup}>Leave Group</button>
 
             <button onClick={() => navigate(-1)}>
                 Cancel

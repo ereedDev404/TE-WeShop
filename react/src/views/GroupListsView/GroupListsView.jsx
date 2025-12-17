@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import styles from "./GroupListsView.module.css";
 
 
@@ -10,6 +10,11 @@ export default function GroupListsView() {
     const [error, setError] = useState(null);
     const [message, setMessage] = useState("");
     const [listName, setListName] = useState("");
+    const navigate = useNavigate();
+
+    const goToLeaveGroup = () => {
+        navigate("./leave");
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -148,6 +153,9 @@ export default function GroupListsView() {
                     ))}
                 </ul>
             )}
+            <button onClick={goToLeaveGroup}>
+                Leave Group
+            </button>
         </div>
     );
 
