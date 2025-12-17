@@ -129,7 +129,20 @@ public class JdbcGroupDao implements GroupDao{
 
     @Override
     public void removeGroupMember(int groupId, int userId) {
-        //TODO: add functionality
+        String checkMemberSql = "select count(*) from group_member where group_id = ? and user_id = ?";
+        int count = jdbcTemplate.queryForObject(checkMemberSql, Integer.class, groupId, userId);
+
+        if (count == 0) {
+            throw new DaoException("User is not a member of this group.");
+        }
+        String sql = "delete from group_member where group_id = ? and user_id = ?;";
+        try {
+            jdbcTemplate.update(sql, groupId, userId);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("Data integrity violation", e);
+        }
     }
 
     private Group mapRowToGroup(SqlRowSet rs) {
