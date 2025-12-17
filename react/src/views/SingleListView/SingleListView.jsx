@@ -64,6 +64,22 @@ export default function SingleListView() {
         }
     }
 
+    async function handleRemoveItem(itemId) {
+        const confirmDelete = window.confirm("Remove this item?");
+        if (!confirmDelete) return;
+        try {
+            await axios.delete(
+                `http://localhost:9000/api/list/${listId}/items/${itemId}`
+            );
+            setList(prev => ({
+                ...prev,
+                items: prev.items.filter(item => item.itemId !== itemId),
+            }));
+        } catch (err) {
+            console.error("Failed to remove item:", err);
+        }
+    }
+
     async function handleRetailer(e) {
         e.preventDefault();
         if(!retailer.trim()) return;
@@ -230,47 +246,59 @@ export default function SingleListView() {
             <ul>
                 {Array.isArray(list.items) &&
                     list.items.map(item => (
-                     <li key={item.itemId} className={styles.itemRow}>
-                          {isEditing ? (
-                              <>
-                                 <input
-                                        type="text"
-                                        value={item.itemName}
-                                        onChange={(e) =>
-                                          updateLocalItem(
-                                             item.itemId,
-                                             "itemName",
-                                             e.target.value
-                                          )
-                                      }
-                                 />
+            <li key={item.itemId} className={styles.itemRow}>
+                {isEditing ? (
+                <>
+                <input
+                    type="text"
+                    value={item.itemName}
+                    onChange={(e) =>
+                        setList(prev => ({
+                         ...prev,
+                         items: prev.items.map(i =>
+                            i.itemId === item.itemId
+                                ? { ...i, itemName: e.target.value }
+                                : i
+                        ),
+                    }))
+                }
+            />
 
-                                 <input
-                                     type="number"
-                                     min="1"
-                                     value={item.quantity}
-                                     onChange={(e) =>
-                                        updateLocalItem(
-                                         item.itemId,
-                                         "quantity",
-                                         e.target.value
-                                       )
-                                    }
-                                />
-                         </>
-                    ) : (
-                         <span
-                             onClick={() => handleToggleItem(item.itemId)}
-                             className={
-                             item.checked
-                                ? styles.checkedItem
-                                : styles.uncheckedItem
-                         }
-                     >
-                            {item.itemName} - {item.quantity}
-                        </span>
-                     )}
-                 </li>
+                 <input
+                     type="number"
+                     min="1"
+                      value={item.quantity}
+                      onChange={(e) =>
+                          setList(prev => ({
+                          ...prev,
+                          items: prev.items.map(i =>
+                            i.itemId === item.itemId
+                                ? { ...i, quantity: Number(e.target.value) }
+                                : i
+                        ),
+                    }))
+                }
+            />
+                <button
+                    className={styles.removeButton}
+                    onClick={() => handleRemoveItem(item.itemId)}
+                >
+                    Remove
+                </button>
+             </>
+         ) : (
+             <span
+                onClick={() => handleToggleItem(item.itemId)}
+                    className={
+                     item.checked
+                    ? styles.checkedItem
+                    : styles.uncheckedItem
+                }
+             >
+                 {item.itemName} – {item.quantity}
+                </span>
+             )}
+        </li>
                 ))
                 }
             </ul>
