@@ -12,6 +12,8 @@ export default function SingleListView() {
     const [list, setList] = useState({ items: [] });
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [originalItems, setOriginalItems] = useState([]);
+    const [isEditing, setIsEditing] = useState(false);
 
     const [newItemName, setNewItemName] = useState("");
     const [newItemQuantity, setNewItemQuantity] =  useState(1);
@@ -24,6 +26,7 @@ export default function SingleListView() {
                 setLoading(true);
                 const response = await axios.get(`http://localhost:9000/api/list/${listId}`);
                 setList(response.data);
+                setOriginalItems(response.data.items);
             } catch (err) {
                 console.error("Failed to retrieve list:", err);
                 setError("Could not load list");
@@ -84,6 +87,47 @@ export default function SingleListView() {
         } catch (err){
             console.error("Failed to clear list:", err);
         }
+    }
+
+    function updateLocalItem(itemId, field, value) {
+        setList(prev => ({
+            ...prev,
+            items: prev.items.map(item =>
+                item.itemId === itemId
+                    ? {...item, [field]: value }
+                    : item
+            )
+        }));
+    }
+
+    async function saveAllEdits() {
+        try {
+            for (const item of list.items) {
+             const original = originalItems.find(
+                o => o.itemId === item.itemId
+            );
+
+            if (!original) continue;
+
+            const nameChanged = original.itemName !== item.itemName;
+            const quantityChanged = original.quantity !== item.quantity;
+
+            if (nameChanged || quantityChanged) {
+                await axios.put(
+                    `http://localhost:9000/api/list/${listId}/items/${item.itemId}`,
+                    {
+                        itemName: item.itemName,
+                        quantity: Number(item.quantity),
+                    }
+                );
+            }
+         }
+
+        setIsEditing(false);
+        fetchList(); 
+        } catch (err) {
+         console.error("Failed to save edits:", err);
+      }
     }
 
     async function handleClaim() {
@@ -185,32 +229,84 @@ export default function SingleListView() {
             </form>
             <ul>
                 {Array.isArray(list.items) &&
-                list.items.map(item => (
-                    <li key={item.itemId}>
-                        <span
-                        onClick={() => handleToggleItem(item.itemId)}
-                        className={
-                            item.checked
-                            ? styles.checkedItem
-                            : styles.uncheckedItem
-                        }
-                        >
-                        {item.itemName} - {item.quantity}
+                    list.items.map(item => (
+                     <li key={item.itemId} className={styles.itemRow}>
+                          {isEditing ? (
+                              <>
+                                 <input
+                                        type="text"
+                                        value={item.itemName}
+                                        onChange={(e) =>
+                                          updateLocalItem(
+                                             item.itemId,
+                                             "itemName",
+                                             e.target.value
+                                          )
+                                      }
+                                 />
+
+                                 <input
+                                     type="number"
+                                     min="1"
+                                     value={item.quantity}
+                                     onChange={(e) =>
+                                        updateLocalItem(
+                                         item.itemId,
+                                         "quantity",
+                                         e.target.value
+                                       )
+                                    }
+                                />
+                         </>
+                    ) : (
+                         <span
+                             onClick={() => handleToggleItem(item.itemId)}
+                             className={
+                             item.checked
+                                ? styles.checkedItem
+                                : styles.uncheckedItem
+                         }
+                     >
+                            {item.itemName} - {item.quantity}
                         </span>
-                    </li>
+                     )}
+                 </li>
                 ))
                 }
             </ul>
             {isClaimedByMe && (
                 <div className={styles.clearSection}>
-                    <button
-                        className={styles.clearButton}
-                        onClick={handleClearList}
+                    {!isEditing ? (
+                        <button
+                            onClick={() => setIsEditing(true)}
                         >
-                            Clear List
+                            Edit List
                         </button>
-                </div>
-            )}
+                     ) : (
+                         <>
+                             <button onClick={saveAllEdits}>
+                                Save Changes
+                            </button>
+
+                        <button
+                            onClick={() => {
+                                setIsEditing(false);
+                                fetchList(); 
+                            }}
+                         >
+                            Cancel
+                        </button>
+                    </>
+                 )}
+
+                <button
+                    className={styles.clearButton}
+                    onClick={handleClearList}
+                >
+                    Clear List
+                </button>
+            </div>
+        )}
         </div>
     );
 }
