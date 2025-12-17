@@ -121,12 +121,7 @@ export default function GroupListsView() {
             </form>
 
             {/* Empty UI State */}
-            {shoppingLists.length === 0 ? (
-                <div className={styles.emptyState}>
-                    <p>No shopping lists yet.</p>
-                    <button className={styles.createButton}>Create your first list</button>
-                </div>
-            ) : (
+            
 
                 <ul className={styles.listWrapper}>
                     {shoppingLists.map(list => (
@@ -152,7 +147,7 @@ export default function GroupListsView() {
                         </li>
                     ))}
                 </ul>
-            )}
+            
             <button onClick={goToLeaveGroup}>
                 Leave Group
             </button>
