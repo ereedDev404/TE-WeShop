@@ -58,15 +58,17 @@ public class GroupController {
     }
 
     @RequestMapping(path = "/leave", method = RequestMethod.DELETE)
-    public Group leaveGroup(@RequestBody JoinRemoveGroupDto leaveGroupDto, Principal principal) {
-        User currentUser = userDao.getUserByUsername(principal.getName());
-        Group group = groupDao.getGroupByInvitationCode(leaveGroupDto.getInviteCode());
+    public Group leaveGroup(@RequestBody LeaveGroupDto leaveGroupDto) {
+        int groupId = leaveGroupDto.getGroupId();
+        int userId = leaveGroupDto.getUserId();
+
+        Group group = groupDao.getGroupById(groupId);
 
         if(group == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Group not found");
         }
         //Remove user from the group
-        groupDao.removeGroupMember(group.getGroupId(), currentUser.getId());
+        groupDao.removeGroupMember(groupId, userId);
         return group;
     }
 
