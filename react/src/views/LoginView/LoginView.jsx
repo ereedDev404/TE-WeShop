@@ -45,15 +45,17 @@ export default function LoginView() {
   }
 
   return (
+
     <div id="view-login">
-
-      {/*<div className={styles.heroBackground}></div>*/}
       {/*Anything we want visible has to be inside loginContent*/}
+      <div className={styles.heroWrapper}>
+      <div className="heroPanel">
+                <h1 className={styles.title}>Log In</h1>
+
       <div className={styles.loginContent}>
-
-        <h2 className={styles.title}>Log In</h2>
-
+        
         <div className={styles.formArea}>
+
           <Notification notification={notification} clearNotification={() => setNotification(null)} />
 
           <form onSubmit={handleSubmit}>
@@ -78,6 +80,8 @@ export default function LoginView() {
           </form>
         </div>
       </div>
+    </div>
+    </div>
     </div>
   );
 }

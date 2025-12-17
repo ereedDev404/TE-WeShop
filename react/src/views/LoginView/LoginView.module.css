@@ -1,4 +1,3 @@
-
 .form-button {
     margin-left: 165px;
     margin-right: 100px;
@@ -9,7 +8,6 @@
     align-items: center;
     gap: 1.5rem;
     padding-top: 1rem;
-    padding-left: 5rem;
 }
 
 .registerLink {
@@ -18,7 +16,7 @@
     font-size: 1rem;
     color: var(--green-medium);
     text-decoration: none;
-    
+
 }
 
 .registerLink:hover {
@@ -26,23 +24,26 @@
 
 }
 
-/*Log In title*/
+
+
+
 .loginContent {
     position: relative;
-    z-index: 2;
-    margin-left: 120px;
-    padding-top: 30px; /* how close to white margin */
-    padding-bottom: 210px;
+    max-width: 500px;
+    margin: 30px auto 0;
+    padding: 2rem;
+margin-top: 30px;
+border-radius: 12px;
 }
 
 .title {
     font-family: 'Permanent Marker', cursive;
     color: rgb(31, 197, 106);
-    font-size: 8rem;
-    margin-top: -10px;
-    margin-left: 60px;
-    margin-bottom: 55px;
-    padding-bottom: 45px;
+    font-size: 7rem;
+    margin-top: -30px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    line-height: 1;
 }
 
 .fieldRow {
@@ -52,7 +53,8 @@
 }
 
 .fieldRow label {
-    width: 120px;  /*notebook alignment*/
+    width: 120px;
+    /*notebook alignment*/
     margin-right: 5px;
     font-family: Georgia, 'Times New Roman', Times, serif;
     font-size: 0.5rem;
@@ -66,7 +68,8 @@
 }
 
 .usernameRow {
-    margin-top: 0; /*vertical placement*/
+    margin-top: 0;
+    /*vertical placement*/
     text-align: left;
 }
 
@@ -83,16 +86,15 @@
     width: 120px;
 }
 
-
 .formArea {
-    margin-top: 10px;
-    background-color: rgba(107, 123, 139, 0.2);
+    margin-top: 60px;
     border-radius: 12px;
     min-height: 100%;
     padding: 1rem;
     z-index: 0;
     max-width: 800px;
 }
+
 
 .formArea label {
     font-family: Georgia, 'Times New Roman', Times, serif;
@@ -108,7 +110,7 @@
 
 .formButton {
     width: auto;
-    background: linear-gradient(135deg, var(--green-medium), var(--blue-medium));
+    background: linear-gradient(135deg, rgb(31, 197, 106), var(--blue-medium));
     color: white;
     padding: 0.8rem 2rem;
     margin-right: 20px;
@@ -119,7 +121,7 @@
     border: none;
     font-family: 'Permanent Marker', cursive;
     cursor: pointer;
-    
+
 
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
     transition: transform 0.2s ease, box-shadow 0.2 ease, background-color 0.2 ease;
@@ -127,7 +129,19 @@
 
 .formButton:hover {
     transform: translateY(-2px);
-    background: linear-gradient(135deg, var(--blue-medium), var(--green-medium));
+    background: linear-gradient(135deg, var(--blue-medium), rgb(31, 197, 106));
+}
+
+.buttonRow {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.registerLink {
+    font-size: 0.95rem;
+
 }
 
 
@@ -147,8 +161,8 @@
     background-color: var(--white);
 
     background-image: linear-gradient(var(--white) 130px, transparent 0), /* top white space */
-        
-     /*   repeating-linear-gradient(to bottom,
+
+/*   repeating-linear-gradient(to bottom,
             var(--white) 0px,
             var(--white) 24px,
             var(--blue-medium) 24px,

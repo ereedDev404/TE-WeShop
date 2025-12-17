@@ -14,11 +14,13 @@
 /*the main title*/
 .title {
     font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size: 10rem;
-    font-weight: 700;
-    color: var(--green-medium);
-    margin-bottom: 1rem;
-    margin-top: 0rem;
+    font-size: 9rem;
+    font-weight: 600;
+    color: rgb(31, 197, 106);
+    margin: 0;
+    padding-top: 2px;
+    text-align: center;
+    line-height: 1;
 }
 
 .subtitle {
@@ -32,7 +34,7 @@
 
 
 .button {
-    background: linear-gradient(135deg, var(--blue-medium), var(--green-medium));
+    background: linear-gradient(135deg, var(--blue-medium), rgb(31, 197, 106));
     color: var(--white);
     padding: 0.7rem 1.8rem;
     border-radius: 8px;
@@ -44,20 +46,23 @@
 
 .button:hover {
     transform: translateY(-2px);
-    background: linear-gradient(135deg, var(--green-medium), var(--blue-medium));
+    background: linear-gradient(135deg, rgb(31, 197, 106), var(--blue-medium));
 }
 
-.heroPanel {
+
+
+/*.heroPanel {
     position: absolute;
     top: 0;
-    left: 140px; /* how close to red line? */
+    left: 140px; /* how close to red line? 
     width: 680px;
     min-height: 100%;
-    background-color: rgba(107, 123, 139, 0.2);
+    background-color: rgba(210, 210, 210, 0.88); /*determines color how opaque
     border-radius: 12px;
     padding: 2rem 2rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
     z-index: 0;
-}
+}*/
 
 /* background effect */
 /*.heroBackground {
