@@ -48,40 +48,39 @@ export default function LoginView() {
 
     <div id="view-login">
       {/*Anything we want visible has to be inside loginContent*/}
-      <div className={styles.heroWrapper}>
-      <div className="heroPanel">
-                <h1 className={styles.title}>Log In</h1>
+      <div className="heroWrapper">
+        <div className="heroPanel">
+          <h1 className={styles.title}>Log In</h1>
 
-      <div className={styles.loginContent}>
-        
-        <div className={styles.formArea}>
+          <div className={styles.loginContent}>
+            <div className={styles.formArea}>
 
-          <Notification notification={notification} clearNotification={() => setNotification(null)} />
+              <Notification notification={notification} clearNotification={() => setNotification(null)} />
 
-          <form onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit}>
 
-            <div className={`${styles.fieldRow} ${styles.usernameRow}`}>
-              <label htmlFor="username">Username:</label>
-              <input type="text" id="username" value={username}  required
-                onChange={(event) => setUsername(event.target.value)} />
+                <div className={`${styles.fieldRow} ${styles.usernameRow}`}>
+                  <label htmlFor="username">Username:</label>
+                  <input type="text" id="username" value={username} required
+                    onChange={(event) => setUsername(event.target.value)} />
+                </div>
+
+                <div className={`${styles.fieldRow} ${styles.passwordRow}`}>
+                  <label htmlFor="password">Password:</label>
+                  <input type="password" id="password" value={password} required
+                    onChange={(event) => setPassword(event.target.value)} />
+                </div>
+                <div className={styles.buttonRow}></div>
+
+                <button type="submit" className={styles.formButton}>Sign in</button>
+
+                <Link to="/register">New? Register here!</Link>
+
+              </form>
             </div>
-
-            <div className={`${styles.fieldRow} ${styles.passwordRow}`}>
-              <label htmlFor="password">Password:</label>
-              <input type="password" id="password" value={password} required
-                onChange={(event) => setPassword(event.target.value)} />
-            </div>
-            <div className={styles.buttonRow}></div>
-
-            <button type="submit" className={styles.formButton}>Sign in</button>
-
-            <Link to="/register">New? Register here!</Link>
-
-          </form>
+          </div>
         </div>
       </div>
-    </div>
-    </div>
     </div>
   );
 }

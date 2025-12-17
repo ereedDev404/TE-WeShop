@@ -13,18 +13,17 @@
 
 /*the main title*/
 .title {
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size: 9rem;
+    font-size: 8rem;
     font-weight: 600;
     color: rgb(31, 197, 106);
-    margin: 0;
-    padding-top: 2px;
+    margin: 60px;
+    margin-bottom: 30px;
+    padding-top: 10px;
     text-align: center;
     line-height: 1;
 }
 
 .subtitle {
-    font-family:Verdana, Geneva, Tahoma, sans-serif;
     font-size: 1.3rem;
     color: var(--text-light);
     margin-bottom: 3rem;
@@ -49,6 +48,14 @@
     background: linear-gradient(135deg, rgb(31, 197, 106), var(--blue-medium));
 }
 
+.container {
+  position: relative; 
+  z-index: 1;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+  padding-top: 0.5rem;
+}
 
 
 /*.heroPanel {
@@ -93,11 +100,3 @@
 
 }
 */
-.container {
-  position: relative; 
-  z-index: 1;
-  max-width: 900px;
-  margin: auto;
-  text-align: center;
-  padding-top: 0.5rem;
-}

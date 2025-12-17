@@ -28,7 +28,7 @@ export default function HomeView() {
 
   return (
     <div>
-    < div className={styles.heroWrapper} >
+    < div className="heroWrapper">
       <div className="heroPanel">
         <h1 className={styles.title}>WeShop</h1>
         <p className={styles.subtitle}>Claim a list, lighten the load.</p>
