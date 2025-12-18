@@ -12,32 +12,33 @@ export default function UserProfileView() {
 
 
   return (
-    <div>
       < div className="heroWrapper">
         <div className="heroPanel">
           <div className="pageTitleWrapper">
-            <h1 className={styles.title}>Profile</h1>
-            <h2 className={styles.subtitle}>Hello, {user.username}!</h2>
-          
+            <div className={styles.avatarWrapper}>
 
-            <section className={styles.profileSection}>
-              <div className={styles.groupActions}>
-                
-                <Link to="/users/${user.id}/groups" className={styles.button}>
+              <div className={styles.avatar}>
+                {user?.username?.charAt(0).toUpperCase()}
+              </div>
+            </div>
+
+            <h2 className={styles.title}>Hello, {user.username}!</h2>
+
+              <div className={styles.groupActions}></div>
+
+
+              <Link to="/users/${user.id}/groups" className={styles.button}>
                 My Groups</Link>
-                <Link to="/group/join" className={styles.button}>
+              <Link to="/group/join" className={styles.button}>
                 Join Group</Link>
 
-                <Link to="/group/create" className={styles.button}>
+              <Link to="/group/create" className={styles.button}>
                 Create Group</Link>
-    
-              </div>
-            </section>
-  
-            <p className={styles.subtitle}></p>
-          </div>
-        </div>
+
+        
+        <p className={styles.subtitle}></p>
       </div>
     </div>
+      </div>
   );
 }
