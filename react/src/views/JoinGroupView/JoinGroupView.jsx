@@ -49,21 +49,26 @@ export default function JoinGroupView() {
   };
 
   return (
-    <div>
-      <h1>Join Group</h1>
+    <div className={styles.container}>
+      <div className="heroWrapper">
+      <div className="heroPanel">
+      <div className="pageTitleWrapper">
+      <h1 className={styles.title}>Join Group</h1>
       <br />
-      <form onSubmit={handleSubmit}>
-        <label>Enter Invitation Code:</label>
+      <form onSubmit={handleSubmit} className={styles.form}>
+        <label className={styles.label}>Enter Invitation Code:</label>
         <input
           value={inviteCode}
           onChange={(e) => setInviteCode(e.target.value)}
           required
         />
-        <br />
-        <button type="submit">
-          Submit
+        <button type="submit" className={styles.submitButton}>
+          Join Group
         </button>
       </form>
+      </div>
+      </div>
+      </div>
     </div>
   );
 }
