@@ -60,7 +60,7 @@
 }
 
 /* background effect */
-.heroBackground {
+/*.heroBackground {
     background-color: var(--white);
     padding: 0rem  1.5rem;
     position: relative;
@@ -68,7 +68,7 @@
 
     background-image: linear-gradient(var(--white) 130px, transparent 0), /* top white space */
         
-        repeating-linear-gradient(to bottom,
+       /* repeating-linear-gradient(to bottom,
             var(--white) 0px,
             var(--white) 24px,
             var(--blue-medium) 24px,
@@ -87,7 +87,7 @@
     background-color: rgba(255, 0, 0, 0.3);
 
 }
-
+*/
 .container {
   position: relative; 
   z-index: 1;
