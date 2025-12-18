@@ -30,6 +30,7 @@ export default function HomeView() {
     <div>
     < div className="heroWrapper">
       <div className="heroPanel">
+        <div className="pageTitleWrapper">
         <h1 className={styles.title}>WeShop</h1>
         <p className={styles.subtitle}>Claim a list, lighten the load.</p>
         <div className={styles.buttonRow}>
@@ -40,6 +41,7 @@ export default function HomeView() {
             Join Group
           </button>
         </div>
+      </div>
       </div>
       </div>
     </div>

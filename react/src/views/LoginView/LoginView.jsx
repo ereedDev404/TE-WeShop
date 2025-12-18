@@ -50,6 +50,7 @@ export default function LoginView() {
       {/*Anything we want visible has to be inside loginContent*/}
       <div className="heroWrapper">
         <div className="heroPanel">
+          <div className="pageTitleWrapper">
           <h1 className={styles.title}>Log In</h1>
 
           <div className={styles.loginContent}>
@@ -72,13 +73,14 @@ export default function LoginView() {
                 </div>
                 <div className={styles.buttonRow}></div>
 
-                <button type="submit" className={styles.formButton}>Sign in</button>
+                <button type="submit" className={styles.formButton}>Sign In</button>
 
                 <Link to="/register">New? Register here!</Link>
 
               </form>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>

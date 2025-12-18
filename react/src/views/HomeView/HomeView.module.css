@@ -24,10 +24,10 @@
 }
 
 .subtitle {
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     color: var(--text-light);
     margin-bottom: 3rem;
-    margin-top: 0.7rem;
+    margin-top: 2rem;
 }
 
 
@@ -40,7 +40,7 @@
     font-size: 1.1rem;
     border: none;
     transition: transform 0.2s ease;
-    margin: 15px;
+    margin: 10px;
 }
 
 .button:hover {
