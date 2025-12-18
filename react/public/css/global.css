@@ -74,8 +74,9 @@ main {
     align-items: center;
 }
 
-.heroPanel h1 {
-    margin-top: 1px;
+.pageTitleWrapper {
+    margin-top: -90px; /*lines up with top blue line*/
+    justify-content: center; /*horizontal center*/
 }
 
 .heroWrapper {
