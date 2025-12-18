@@ -32,7 +32,7 @@
 }
 
 .clearButton {
-    background-color: #ff2c15;
+    background-color: #d9534f;
     color: white;
     border: none;
     padding: 0.5rem 1rem;
@@ -41,5 +41,24 @@
 }
 
 .clearButton:hover {
-    background-color: #00d435;
+    background-color: #c9302c;
+}
+
+.itemRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.removeButton {
+    background: #d9534f;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.removeButton:hover {
+    background: #c9302c;
 }
