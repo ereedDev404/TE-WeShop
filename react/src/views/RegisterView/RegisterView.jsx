@@ -74,8 +74,12 @@ export default function RegisterView() {
   }
 
   return (
+    <div>
+    <div className="heroWrapper">
+    <div className="heroPanel">
+    <div className="pageTitleWrapper"></div>
     <div id="view-register">
-      <h2>Register</h2>
+      <h2 className={styles.title}>Register</h2>
 
       <Notification notification={notification} clearNotification={() => setNotification(null)} />
 
@@ -138,11 +142,14 @@ export default function RegisterView() {
           />
         </div>
 
-        <button type="submit" className={`btn-primary ${styles.formButton}`}>
+        <button type="submit" className={styles.button}>
           Register
         </button>
         <Link to="/login">Have an account? Log in</Link>
       </form>
+    </div>
+    </div>
+    </div>
     </div>
   );
 }
