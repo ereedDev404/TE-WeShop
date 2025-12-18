@@ -175,6 +175,9 @@ export default function SingleListView() {
 
     return (
         <div>
+            <div className="heroWrapper">
+                 <div className="heroPanel">
+                  <div className="pageTitleWrapper">
             {/*List name and claim Status using colored circle.*/}
             <h2>
                 {list.listName}
@@ -335,6 +338,9 @@ export default function SingleListView() {
                 </button>
             </div>
         )}
+        </div>
+        </div>
+        </div>
         </div>
     );
 }
