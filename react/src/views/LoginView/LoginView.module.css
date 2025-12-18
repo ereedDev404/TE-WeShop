@@ -134,7 +134,7 @@
 
 
 /* background effect */
-.heroBackground {
+/*.heroBackground {
     background-color: var(--white);
     padding: 0rem  1.5rem;
     position: fixed;
@@ -148,16 +148,16 @@
 
     background-image: linear-gradient(var(--white) 130px, transparent 0), /* top white space */
         
-        repeating-linear-gradient(to bottom,
+     /*   repeating-linear-gradient(to bottom,
             var(--white) 0px,
             var(--white) 24px,
             var(--blue-medium) 24px,
             var(--blue-medium) 26px);
     background-repeat: no-repeat, repeat-y;
     background-size: 100% auto, 100%auto;
-}
+}*/
 
-.heroBackground::before {
+/*.heroBackground::before {
     content: "";
     position: absolute;
     top: 0;
@@ -166,4 +166,4 @@
     height: 100%;
     background-color: rgba(255, 0, 0, 0.3);
 
-}
+}*/

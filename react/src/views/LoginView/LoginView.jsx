@@ -47,7 +47,7 @@ export default function LoginView() {
   return (
     <div id="view-login">
 
-      <div className={styles.heroBackground}></div>
+      {/*<div className={styles.heroBackground}></div>*/}
       {/*Anything we want visible has to be inside loginContent*/}
       <div className={styles.loginContent}>
 
