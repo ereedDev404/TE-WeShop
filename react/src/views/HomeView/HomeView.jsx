@@ -28,22 +28,20 @@ export default function HomeView() {
 
   return (
     <div>
-      <br />
-      <div className={styles.heroBackground}>
-      <div className={styles.heroPanel}></div>
-      <div className={styles.container}>
+    < div className="heroWrapper">
+      <div className="heroPanel">
         <h1 className={styles.title}>WeShop</h1>
-        <br />
         <p className={styles.subtitle}>Claim a list, lighten the load.</p>
-        
-        <button className={styles.button} onClick={goToCreateGroup}>
-          Create Group
-        </button>
-        <button className={styles.button} onClick={goToJoinGroup}>
-          Join Group
-        </button>
+        <div className={styles.buttonRow}>
+          <button className={styles.button} onClick={goToCreateGroup}>
+            Create Group
+          </button>
+          <button className={styles.button} onClick={goToJoinGroup}>
+            Join Group
+          </button>
+        </div>
       </div>
-    </div>
+      </div>
     </div>
   );
 }
