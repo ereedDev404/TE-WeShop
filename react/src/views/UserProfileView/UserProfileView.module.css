@@ -17,3 +17,23 @@
     font-weight: bold;
     color: var(--green-medium);
 }
+
+.profileSection {
+    margin-bottom: 2rem;
+}
+
+.profileSection h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.profileSection p,
+.profileSection li {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.profileSection ul {
+    list-style: none;
+    padding-left: 0;
+}
