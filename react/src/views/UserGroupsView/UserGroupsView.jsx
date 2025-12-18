@@ -88,7 +88,11 @@ export default function UserGroupsView() {
 
 
     return (
-        <div className={styles.heroBackground}>
+        <div>
+        <div className="heroWrapper">
+        <div className="heroPanel">
+        <div className="pageTitleWrapper">
+        
         <div className={styles.container}>
             <h2 className={styles.title}>My Groups</h2>
 
@@ -141,6 +145,10 @@ export default function UserGroupsView() {
                     </div>
                 ))
             )}
+        </div>
+        
+        </div>
+        </div>
         </div>
         </div>
     );
