@@ -126,11 +126,8 @@ export default function UserGroupsView() {
                                         </span>
                                         {/* Claim status colored cirlce*/}
                                         <span
-                                        className={
-                                            list.claimedBy
-                                                ? styles.claimed
-                                                : styles.open
-                                        }>
+                                            className={`${styles.pill} ${list.claimedBy ? styles.claimed : styles.available
+                                        }`}>
                                             {list.claimedBy
                                                 ? `Claimed by ${list.claimedBy}`
                                                 : "Available"}
