@@ -51,8 +51,12 @@
 }
 
 .title {
+<<<<<<< HEAD
+    font-size: 100px;
+=======
     margin-top: 10px;
     font-size: 50px;
+>>>>>>> 51b39c4d2afc951ba50988c48a6ff86bbcd6e142
     font-weight: 700;
     margin-bottom: 24px;
     color: rgb(31, 197, 106);
@@ -107,34 +111,6 @@
 .items {
     font-size: 0.75rem;
     color: #6b7280;
-}
-
-.heroBackground {
-    background-color: var(--white);
-    padding: 0rem  1.5rem;
-    position: relative;
-    min-height: 100vh;
-
-    background-image: linear-gradient(var(--white) 60px, transparent 0), /* top white space */
-        
-        repeating-linear-gradient(to bottom,
-            var(--white) 0px,
-            var(--white) 24px,
-            var(--blue-medium) 24px,
-            var(--blue-medium) 26px);
-    background-repeat: no-repeat, repeat-y;
-    background-size: 100% auto, 100%auto;
-}
-
-.heroBackground::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 60px;
-    width: 2px;
-    height: 100%;
-    background-color: rgba(255, 0, 0, 0.3);
-
 }
 
 .retailer {
