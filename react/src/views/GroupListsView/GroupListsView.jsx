@@ -105,19 +105,19 @@ export default function GroupListsView() {
 
     return (
         <div className={styles.container}>
-            <h2>Shopping Lists</h2>
-            <h3>Create a new shopping list</h3>
+            <h2 className={styles.title}>Shopping Lists</h2>
+            <h3 className={styles.description}>Create a new shopping list</h3>
             <br />
-            <form onSubmit={handleSubmit}>
+            <form className={styles.createList} onSubmit={handleSubmit}>
                 <label>List Name:</label>
-                <input
+                <input className={styles.listForm}
                     type="text"
                     value={listName}
                     onChange={(e) => setListName(e.target.value)}
                     required
                 />
                 <br />
-                <button type="submit">Create</button>
+                <button className={styles.createButton} type="submit">Create</button>
             </form>
 
             {/* Empty UI State */}
@@ -125,7 +125,8 @@ export default function GroupListsView() {
 
                 <ul className={styles.listWrapper}>
                     {shoppingLists.map(list => (
-                        <li key={list.listId} style={{ marginBottom: "10px" }}>
+                        
+                        <li key={list.listId} className={styles.listCard}>
                             <Link to={`/list/${list.listId}`}>
                                 <strong>{list.listName}</strong>
                             </Link>
@@ -148,7 +149,7 @@ export default function GroupListsView() {
                     ))}
                 </ul>
             
-            <button onClick={goToLeaveGroup}>
+            <button className={styles.leaveButton} onClick={goToLeaveGroup}>
                 Leave Group
             </button>
         </div>
