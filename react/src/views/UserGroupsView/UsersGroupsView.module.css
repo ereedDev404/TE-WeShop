@@ -26,37 +26,36 @@
     font-weight: 600;
     border: none;
     transition: transform 0.2s ease;
-    font-family: 'Permanent Marker', cursive;
+    
 }
 
 .button:hover {
     transform: translateY(-2px);
-    color: lightgreen;
+    color: rgb(31, 197, 106);
 }
 
 .joinButton {
-    background: lightgreen;
+    background: linear-gradient(135deg, var(--blue-medium), rgb(31, 197, 106));
     color: var(--white);
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 600;
+    padding: 0.7rem 1.8rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
     border: none;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+    transition: transform 0.2s ease;
     margin-bottom: 28px;
 }
 
 .joinButton:hover {
-    background-color: #0056b3;
-    transform: scale(1.05);
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, rgb(31, 197, 106), var(--blue-medium));
 }
 
 .title {
-    font-family: 'Permanent Marker', cursive;
+    margin-top: 10px;
     font-size: 50px;
     font-weight: 700;
     margin-bottom: 24px;
-    color: var(--green-medium);
+    color: rgb(31, 197, 106);
     letter-spacing: 0.5px;
 }
 
@@ -70,22 +69,24 @@
     background: rgb(228, 228, 228);
     border-radius: 12px;
     padding: 20px;
+    padding-left: 0px;
+    padding-right: 150px;
     margin-bottom: 20px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    
 }
 
 .empty {
     color: #6b7280;
     font-size: 0.9rem;
     margin-top: 8px;
-    font-family: 'Permanent Marker', cursive;
 }
 
 .list {
     list-style: none;
     padding: 0;
     margin-top: 12px;
-    font-family: 'Permanent Marker', cursive;
+    
 }
 
 .listItem {
