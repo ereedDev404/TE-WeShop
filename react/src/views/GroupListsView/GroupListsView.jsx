@@ -104,6 +104,10 @@ export default function GroupListsView() {
 
 
     return (
+        <div>
+        <div className="heroWrapper">
+        <div className="heroPanel">
+        <div className="pageTitleWrapper">
         <div className={styles.container}>
             <h2 className={styles.title}>Shopping Lists</h2>
             <h3 className={styles.description}>Create a new shopping list</h3>
@@ -152,6 +156,10 @@ export default function GroupListsView() {
             <button className={styles.leaveButton} onClick={goToLeaveGroup}>
                 Leave Group
             </button>
+        </div>
+        </div>
+        </div>
+        </div>
         </div>
     );
 
