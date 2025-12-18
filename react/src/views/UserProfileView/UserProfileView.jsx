@@ -1,33 +1,12 @@
 import { useContext, useEffect, useState } from 'react';
 import { UserContext } from '../../context/UserContext';
-import axios from "axios";
-
+import { Link } from "react-router-dom";
 import styles from '../../views/UserProfileView/UserProfileView.module.css';
 
 
 export default function UserProfileView() {
   const { user } = useContext(UserContext);
-  const [groups, setGroups] = useState([]);
-  const isClaimed = groups.length > 0;
 
-
-  useEffect(() => {
-    async function fetchGroups() {
-      if (!user || !user.id) return;
-
-      try {
-        const res = await axios.get(
-          `http://localhost:9000/api/user/${user.id}/groups`
-        );
-        console.log("groups API response:", res.data);
-        setGroups(res.data);
-      } catch (err) {
-        console.error("Failed to retrieve groups.", err)
-      }
-    }
-    fetchGroups();
-  },
-    [user]);
 
 
 
@@ -37,33 +16,24 @@ export default function UserProfileView() {
       < div className="heroWrapper">
         <div className="heroPanel">
           <div className="pageTitleWrapper">
-            <h1 className={styles.title}>Hello, {user.username}!</h1>
-            <section className="profileSection">
-              <h2>Account</h2>
-              <p><strong>Username:</strong>{user.username}</p>
-            </section>
-            <section className="profileSection">
-              <h2>Groups</h2>
+            <h1 className={styles.title}>Profile</h1>
+            <h2 className={styles.subtitle}>Hello, {user.username}!</h2>
+          
 
-              {groups.length === 0 ? (
-                <p>You are not part of any groups yet.</p>
-              ) : (
-                <ul>
-                  {groups.map(group => (
-                    <li key={group.id}>
-                      {group.name}
-                      {group.role && <em> - {group.role}</em>}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
+            <section className={styles.profileSection}>
+              <div className={styles.groupActions}>
+                
+                <Link to="/users/${user.id}/groups" className={styles.button}>
+                My Groups</Link>
+                <Link to="/group/join" className={styles.button}>
+                Join Group</Link>
 
-            <section className="profileSection">
-              <h2>Status</h2>
-              <p className={isClaimed ? styles.claimed : styles.available}>
-                {isClaimed ? "Claimed" : "Available"}</p>
+                <Link to="/group/create" className={styles.button}>
+                Create Group</Link>
+    
+              </div>
             </section>
+  
             <p className={styles.subtitle}></p>
           </div>
         </div>
