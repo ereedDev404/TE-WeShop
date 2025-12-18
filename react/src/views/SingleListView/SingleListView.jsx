@@ -179,23 +179,18 @@ export default function SingleListView() {
                  <div className="heroPanel">
                   <div className="pageTitleWrapper">
             {/*List name and claim Status using colored circle.*/}
-            <h2>
-                {list.listName}
-                <span
-                    className={`${styles.pill} ${isClaimed ? styles.claimed : styles.available
-                        }`}
-                >
-                    {isClaimed
-                        ? `Claimed by ${list.claimedBy}`
-                        : "Available"}
-                </span>
-            </h2>
+            <h1 className={styles.listTitle}>
+             {list.listName}
+             <span className={`${styles.pill} ${isClaimed ? styles.claimed : styles.available}`}>
+             {isClaimed ? `Claimed by ${list.claimedBy}` : "Available"}
+             </span>
+            </h1>
             {/* claim / unclaim UI */}
             <div>
                 {!isClaimed && (
                     <>
                         <p>This list is not claimed</p>
-                        <button onClick={handleClaim}>Claim this list</button>
+                        <button className={styles.primaryButton} onClick={handleClaim}>Claim this list</button>
                     </>
                 )}
 
@@ -208,7 +203,7 @@ export default function SingleListView() {
                 {isClaimedByMe && (
                     <>
                         <p>You have claimed this list</p>
-                        <button onClick={handleUnclaim}>Unclaim</button>
+                        <button className={styles.primaryButton} onClick={handleUnclaim}>Unclaim</button>
                     </>
                 )}
             </div>
@@ -223,7 +218,7 @@ export default function SingleListView() {
                     onChange={(e) => setRetailer(e.target.value)}
                     required
                 />
-                <button type="submit">Set Retailer</button>
+                <button className={styles.primaryButton} type="submit">Set Retailer</button>
                 </form>
             )}
             
@@ -244,7 +239,7 @@ export default function SingleListView() {
                 onChange={(e) => setNewItemQuantity(e.target.value)}
              />
 
-            <button type="submit">Add Item</button>
+            <button type="submit" className={styles.primaryButton}>Add Item</button>
             </form>
             <ul>
                 {Array.isArray(list.items) &&
@@ -308,18 +303,18 @@ export default function SingleListView() {
             {isClaimedByMe && (
                 <div className={styles.clearSection}>
                     {!isEditing ? (
-                        <button
+                        <button className={styles.primaryButton}
                             onClick={() => setIsEditing(true)}
                         >
                             Edit List
                         </button>
                      ) : (
                          <>
-                             <button onClick={saveAllEdits}>
+                             <button className={styles.primaryButton} onClick={saveAllEdits}>
                                 Save Changes
                             </button>
 
-                        <button
+                        <button className={styles.primaryButton}
                             onClick={() => {
                                 setIsEditing(false);
                                 fetchList(); 
