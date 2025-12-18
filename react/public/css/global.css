@@ -75,7 +75,7 @@ main {
 }
 
 .pageTitleWrapper {
-    margin-top: -90px; /*lines up with top blue line*/
+    padding-top: 1rem;
     justify-content: center; /*horizontal center*/
 }
 
