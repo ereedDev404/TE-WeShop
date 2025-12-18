@@ -1,0 +1,19 @@
+
+.title {
+    font-size: 4rem;
+    font-weight: 600;
+    color: rgb(31, 197, 106);
+    margin: 60px;
+    padding-top: 65px;
+    text-align: center;
+    line-height: 1;
+}
+
+.subtitle {
+    font-size: 3rem;
+}
+
+.profileGreeting span {
+    font-weight: bold;
+    color: var(--green-medium);
+}
