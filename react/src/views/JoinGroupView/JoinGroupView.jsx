@@ -50,6 +50,9 @@ export default function JoinGroupView() {
 
   return (
     <div className={styles.container}>
+      <div className="heroWrapper">
+      <div className="heroPanel">
+      <div className="pageTitleWrapper">
       <h1 className={styles.title}>Join Group</h1>
       <br />
       <form onSubmit={handleSubmit} className={styles.form}>
@@ -63,6 +66,9 @@ export default function JoinGroupView() {
           Join Group
         </button>
       </form>
+      </div>
+      </div>
+      </div>
     </div>
   );
 }

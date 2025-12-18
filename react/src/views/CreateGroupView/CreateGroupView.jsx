@@ -59,11 +59,14 @@ export default function CreateGroupView() {
   };
 
   return (
-    <div>
-      <h1>Create a New Group</h1>
+    <div className={styles.container}>
+      <div className="heroWrapper">
+      <div className="heroPanel">
+      <div className="pageTitleWrapper">
+      <h1 className={styles.title}>Create Group</h1>
       <br />
       <form onSubmit={handleSubmit}>
-        <label>Group Name:</label>
+        <label className={styles.label}>Group Name:</label>
         <input
           type="text"
           value={name}
@@ -71,17 +74,20 @@ export default function CreateGroupView() {
           required
         />
         <br />
-        <label>Invitation Code:</label>
+        <label className={styles.label}>Invitation Code:</label>
         <input
           value={inviteCode}
           onChange={(e) => setInviteCode(e.target.value)}
           required
         />
-        <br />
-        <button type="submit">
+        <br/>
+        <button type="submit" className={styles.submitButton}>
           Submit
         </button>
       </form>
+      </div>
+      </div>
+      </div>
     </div>
   );
 }

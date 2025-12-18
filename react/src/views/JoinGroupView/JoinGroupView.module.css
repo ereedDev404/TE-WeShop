@@ -3,23 +3,12 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 40vh;
 }
 
 .title {
   font-size: 100px;
   color: rgb(31, 197, 106);
   margin-bottom: 20px;
-}
-
-.form {
-  background: rgb(228, 228, 228);
-  padding: 25px;
-  border-radius: 9px;
-  max-width: 400px;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
 }
 
 .submitButton {
@@ -39,4 +28,5 @@
 
 .label {
   color: rgb(31, 197, 106);
+  font-weight: 600;
 }
