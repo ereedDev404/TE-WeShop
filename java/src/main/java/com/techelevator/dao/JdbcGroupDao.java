@@ -116,7 +116,7 @@ public class JdbcGroupDao implements GroupDao{
     @Override
     public int removeGroupById(int id) {
         int numberOfRows = 0;
-        String sql = "delete from group_table where group_id = ?";
+        String sql = "delete from group_table where group_id = ?;";
         try {
             numberOfRows = jdbcTemplate.update(sql, id);
         } catch (CannotGetJdbcConnectionException e) {
@@ -142,6 +142,15 @@ public class JdbcGroupDao implements GroupDao{
             throw new DaoException("Unable to connect to server or database", e);
         } catch (DataIntegrityViolationException e) {
             throw new DaoException("Data integrity violation", e);
+        }
+
+        //remove group if empty
+        String checkGroupSql = "select count(*) from group_member where group_id = ?;";
+        int members = jdbcTemplate.queryForObject(checkGroupSql, Integer.class, groupId);
+        System.out.println("members: " + members);
+        if (members == 0) {
+            System.out.print("members: " + members);
+            removeGroupById(groupId);
         }
     }
 
