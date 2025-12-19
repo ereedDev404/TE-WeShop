@@ -35,7 +35,7 @@
 .title {
     color: rgb(31, 197, 106);
     font-size: 7rem;
-    margin-top: 83px;
+    margin-top: -23px;
     margin-bottom: 1.5rem;
     text-align: center;
     line-height: 1;
@@ -53,7 +53,7 @@
     margin-right: 5px;
     font-family: Georgia, 'Times New Roman', Times, serif;
     font-size: 0.5rem;
-    font-weight: bold;
+    font-weight: normal;
 }
 
 .fieldRow input {

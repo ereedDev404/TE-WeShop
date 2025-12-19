@@ -82,10 +82,10 @@
 
 .empty {
     color: #6b7280;
-    font-size: 0.9rem;
-    margin-top: 8px;
+    font-size: 2rem;
+    margin-top: 1px;
+    margin-bottom: 40px;
     text-align: center;
-    margin-left: 45%;
 }
 
 .list {
