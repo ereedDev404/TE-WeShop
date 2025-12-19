@@ -186,7 +186,7 @@ export default function SingleListView() {
              </span>
             </h1>
             {/* claim / unclaim UI */}
-            <div>
+            <div className={styles.claimSection}>
                 {!isClaimed && (
                     <>
                         <p>This list is not claimed</p>
@@ -208,7 +208,7 @@ export default function SingleListView() {
                 )}
             </div>
             {/* Retailer */}
-            <h3>Retailer: {list.retailer ? list.retailer : 'None'}</h3>
+            <h3 className={styles.retailerText}>Retailer: {list.retailer ? list.retailer : 'None'}</h3>
             {!isClaimed && (
                 <form onSubmit={handleRetailer}>
                 <input
@@ -223,8 +223,8 @@ export default function SingleListView() {
             )}
             
             {/* Items */}
-            <h3>Items</h3>
-            <form onSubmit={handleAddItem}>
+            <h3 className={styles.itemsHeader}>Items</h3>
+            <form onSubmit={handleAddItem} className={styles.addItemRow}>
              <input
                  type="text"
                  placeholder="Item name"
@@ -237,11 +237,12 @@ export default function SingleListView() {
                 min="1"
                 value={newItemQuantity}
                 onChange={(e) => setNewItemQuantity(e.target.value)}
+                className={styles.addQty}
              />
 
-            <button type="submit" className={styles.primaryButton}>Add Item</button>
+            <button type="submit" className={`${styles.primaryButton} ${styles.addItemButton}`}>Add Item</button>
             </form>
-            <ul>
+            <ul className={styles.itemList}>
                 {Array.isArray(list.items) &&
                     list.items.map(item => (
             <li key={item.itemId} className={styles.itemRow}>
@@ -301,36 +302,43 @@ export default function SingleListView() {
                 }
             </ul>
             {isClaimedByMe && (
-                <div className={styles.clearSection}>
+               <div className={styles.clearSection}>
+                <div className={styles.buttonStack}>
                     {!isEditing ? (
-                        <button className={styles.primaryButton}
-                            onClick={() => setIsEditing(true)}
-                        >
-                            Edit List
-                        </button>
-                     ) : (
-                         <>
-                             <button className={styles.primaryButton} onClick={saveAllEdits}>
-                                Save Changes
-                            </button>
-
-                        <button className={styles.primaryButton}
-                            onClick={() => {
-                                setIsEditing(false);
-                                fetchList(); 
-                            }}
+                       <button
+                         className={styles.primaryButton}
+                           onClick={() => setIsEditing(true)}
                          >
-                            Cancel
-                        </button>
-                    </>
-                 )}
+                          Edit List
+                         </button>
+                     ) : (
+                  <>
+                       <button
+                       className={styles.primaryButton}
+                         onClick={saveAllEdits}
+                       >
+                           Save Changes
+                         </button>
 
-                <button
-                    className={styles.clearButton}
-                    onClick={handleClearList}
-                >
-                    Clear List
-                </button>
+                       <button
+                          className={styles.primaryButton}
+                           onClick={() => {
+                             setIsEditing(false);
+                                fetchList();
+                           }}
+                      >
+                           Cancel
+                      </button>
+                 </>
+              )}
+
+                  <button
+                      className={styles.clearButton}
+                      onClick={handleClearList}
+                  >
+                      Clear List
+                 </button>
+             </div>
             </div>
         )}
         </div>
