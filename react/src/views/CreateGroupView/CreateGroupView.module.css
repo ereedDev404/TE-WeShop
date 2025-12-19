@@ -8,6 +8,7 @@
 .title {
   font-size: 100px;
   color: rgb(31, 197, 106);
+  margin-top: 100px;
   margin-bottom: 20px;
 }
 
@@ -37,6 +38,6 @@
 }
 
 .label {
-  color: rgb(31, 197, 106);
+  color: var(--text-light);
   font-weight: 600;
 }
