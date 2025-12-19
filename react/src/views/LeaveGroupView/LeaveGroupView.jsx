@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import styles from "./LeaveGroupView.module.css";
 
 
 export default function LeaveGroupView() {
@@ -48,17 +49,23 @@ export default function LeaveGroupView() {
     };
 
     return (
-        <div>
-            <h2>Leave Group</h2>
-            <p>Are you sure you want to leave this group?</p>
+        <div className={styles.container}>
+            <div className="heroWrapper">
+            <div className="heroPanel">
+            <div className="pageTitleWrapper">
+            <h2 className={styles.title}>Leave Group</h2>
+            <p className={styles.subtext}>Are you sure you want to leave this group?</p>
 
             <br/>
 
-            <button onClick={handleLeaveGroup}>Leave Group</button>
+            <button onClick={handleLeaveGroup} className={styles.submitButton}>Leave Group</button>
 
-            <button onClick={() => navigate(-1)}>
+            <button onClick={() => navigate(-1)} className={styles.submitButton}>
                 Cancel
             </button>
+            </div>
+            </div>
+            </div>
         </div>
     );
 }
