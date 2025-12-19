@@ -147,9 +147,7 @@ public class JdbcGroupDao implements GroupDao{
         //remove group if empty
         String checkGroupSql = "select count(*) from group_member where group_id = ?;";
         int members = jdbcTemplate.queryForObject(checkGroupSql, Integer.class, groupId);
-        System.out.println("members: " + members);
         if (members == 0) {
-            System.out.print("members: " + members);
             removeGroupById(groupId);
         }
     }
