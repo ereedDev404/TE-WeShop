@@ -95,16 +95,18 @@ export default function UserGroupsView() {
         
         <div className={styles.container}>
             <h2 className={styles.title}>My Groups</h2>
+            {groups.length === 0 && (
+                <p className={styles.empty}>No groups found.</p>
+            )}
 
             <button className={styles.joinButton} onClick={goToJoinGroup}>
                 Join Group
             </button>
 
-            {groups.length === 0 ? (
-                <p className={styles.empty}>No groups found.</p>
-            ) : (
+            
 
-                groups.map(group => (
+                {groups.length > 0 && (
+                    groups.map(group => (
                     <div key={group.groupId} className={styles.groupCard}>
                         <button className={styles.button} onClick={() => goToGroupLists(group.groupId)}>
                             {group.groupName}
@@ -126,11 +128,8 @@ export default function UserGroupsView() {
                                         </span>
                                         {/* Claim status colored cirlce*/}
                                         <span
-                                        className={
-                                            list.claimedBy
-                                                ? styles.claimed
-                                                : styles.open
-                                        }>
+                                            className={`${styles.pill} ${list.claimedBy ? styles.claimed : styles.available
+                                        }`}>
                                             {list.claimedBy
                                                 ? `Claimed by ${list.claimedBy}`
                                                 : "Available"}

@@ -175,24 +175,22 @@ export default function SingleListView() {
 
     return (
         <div>
+            <div className="heroWrapper">
+                 <div className="heroPanel">
+                  <div className="pageTitleWrapper">
             {/*List name and claim Status using colored circle.*/}
-            <h2>
-                {list.listName}
-                <span
-                    className={`${styles.pill} ${isClaimed ? styles.claimed : styles.available
-                        }`}
-                >
-                    {isClaimed
-                        ? `Claimed by ${list.claimedBy}`
-                        : "Available"}
-                </span>
-            </h2>
+            <h1 className={styles.listTitle}>
+             {list.listName}
+             <span className={`${styles.pill} ${isClaimed ? styles.claimed : styles.available}`}>
+             {isClaimed ? `Claimed by ${list.claimedBy}` : "Available"}
+             </span>
+            </h1>
             {/* claim / unclaim UI */}
-            <div>
+            <div className={styles.claimSection}>
                 {!isClaimed && (
                     <>
                         <p>This list is not claimed</p>
-                        <button onClick={handleClaim}>Claim this list</button>
+                        <button className={styles.primaryButton} onClick={handleClaim}>Claim this list</button>
                     </>
                 )}
 
@@ -205,12 +203,12 @@ export default function SingleListView() {
                 {isClaimedByMe && (
                     <>
                         <p>You have claimed this list</p>
-                        <button onClick={handleUnclaim}>Unclaim</button>
+                        <button className={styles.primaryButton} onClick={handleUnclaim}>Unclaim</button>
                     </>
                 )}
             </div>
             {/* Retailer */}
-            <h3>Retailer: {list.retailer ? list.retailer : 'None'}</h3>
+            <h3 className={styles.retailerText}>Retailer: {list.retailer ? list.retailer : 'None'}</h3>
             {!isClaimed && (
                 <form onSubmit={handleRetailer}>
                 <input
@@ -220,13 +218,13 @@ export default function SingleListView() {
                     onChange={(e) => setRetailer(e.target.value)}
                     required
                 />
-                <button type="submit">Set Retailer</button>
+                <button className={styles.primaryButton} type="submit">Set Retailer</button>
                 </form>
             )}
             
             {/* Items */}
-            <h3>Items</h3>
-            <form onSubmit={handleAddItem}>
+            <h3 className={styles.itemsHeader}>Items</h3>
+            <form onSubmit={handleAddItem} className={styles.addItemRow}>
              <input
                  type="text"
                  placeholder="Item name"
@@ -239,11 +237,12 @@ export default function SingleListView() {
                 min="1"
                 value={newItemQuantity}
                 onChange={(e) => setNewItemQuantity(e.target.value)}
+                className={styles.addQty}
              />
 
-            <button type="submit">Add Item</button>
+            <button type="submit" className={`${styles.primaryButton} ${styles.addItemButton}`}>Add Item</button>
             </form>
-            <ul>
+            <ul className={styles.itemList}>
                 {Array.isArray(list.items) &&
                     list.items.map(item => (
             <li key={item.itemId} className={styles.itemRow}>
@@ -303,38 +302,48 @@ export default function SingleListView() {
                 }
             </ul>
             {isClaimedByMe && (
-                <div className={styles.clearSection}>
+               <div className={styles.clearSection}>
+                <div className={styles.buttonStack}>
                     {!isEditing ? (
-                        <button
-                            onClick={() => setIsEditing(true)}
-                        >
-                            Edit List
-                        </button>
-                     ) : (
-                         <>
-                             <button onClick={saveAllEdits}>
-                                Save Changes
-                            </button>
-
-                        <button
-                            onClick={() => {
-                                setIsEditing(false);
-                                fetchList(); 
-                            }}
+                       <button
+                         className={styles.primaryButton}
+                           onClick={() => setIsEditing(true)}
                          >
-                            Cancel
-                        </button>
-                    </>
-                 )}
+                          Edit List
+                         </button>
+                     ) : (
+                  <>
+                       <button
+                       className={styles.primaryButton}
+                         onClick={saveAllEdits}
+                       >
+                           Save Changes
+                         </button>
 
-                <button
-                    className={styles.clearButton}
-                    onClick={handleClearList}
-                >
-                    Clear List
-                </button>
+                       <button
+                          className={styles.primaryButton}
+                           onClick={() => {
+                             setIsEditing(false);
+                                fetchList();
+                           }}
+                      >
+                           Cancel
+                      </button>
+                 </>
+              )}
+
+                  <button
+                      className={styles.clearButton}
+                      onClick={handleClearList}
+                  >
+                      Clear List
+                 </button>
+             </div>
             </div>
         )}
+        </div>
+        </div>
+        </div>
         </div>
     );
 }
